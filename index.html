@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QLDA CNTT — Quiz Ôn Tập 110 Câu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0f14;--sf:#161921;--sf2:#1e2230;
+  --bd:#2a2f3d;--bd2:#363d50;
+  --tx:#e8ecf4;--mu:#6b7591;--hi:#3d4460;
+  --ac:#4f8cff;--acd:#1a2d50;
+  --gn:#34d399;--gnd:#0d2e22;
+  --rd:#f87171;--rdd:#2e0d0d;
+  --c1:#a78bfa;--c1b:#1e1633;
+  --c2:#38bdf8;--c2b:#0d1e2e;
+  --c3:#34d399;--c3b:#0a2018;
+  --c4:#fb923c;--c4b:#2a1608;
+  --r:10px;--rl:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{font-size:16px}
+body{font-family:'Be Vietnam Pro',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;line-height:1.6;-webkit-text-size-adjust:100%}
+
+/* ── Layout ── */
+.wrap{max-width:800px;margin:0 auto;padding:0 .875rem 6rem}
+header{padding:1.25rem 0 1rem;border-bottom:1px solid var(--bd);margin-bottom:1.25rem}
+.hi{max-width:800px;margin:0 auto;padding:0 .875rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.logo h1{font-family:'Space Mono',monospace;font-size:.85rem;font-weight:700;color:var(--ac);letter-spacing:.04em;line-height:1;margin-bottom:2px}
+.logo p{font-size:.68rem;color:var(--mu);line-height:1.4}
+
+/* ── Live score pill ── */
+.ls{font-family:'Space Mono',monospace;font-size:.72rem;padding:5px 11px;border-radius:999px;border:1px solid var(--bd2);color:var(--mu);background:var(--sf);white-space:nowrap;flex-shrink:0}
+.ls span{color:var(--ac);font-weight:700}
+
+/* ── Filter row ── */
+.frow{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:1rem}
+.ft{font-size:.69rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--bd);background:transparent;color:var(--mu);cursor:pointer;transition:all .2s;white-space:nowrap;min-height:32px;display:flex;align-items:center}
+.ft:active{transform:scale(.97)}
+.ft.a{background:var(--acd);border-color:var(--ac);color:var(--ac)}
+.ft.c1{background:var(--c1b);border-color:var(--c1);color:var(--c1)}
+.ft.c2{background:var(--c2b);border-color:var(--c2);color:var(--c2)}
+.ft.c3{background:var(--c3b);border-color:var(--c3);color:var(--c3)}
+.ft.c4{background:var(--c4b);border-color:var(--c4);color:var(--c4)}
+
+/* ── Progress ── */
+.pw{margin-bottom:1.25rem}
+.pm{display:flex;justify-content:space-between;font-size:.69rem;color:var(--mu);margin-bottom:6px;font-family:'Space Mono',monospace}
+.pb{height:4px;background:var(--bd);border-radius:999px;overflow:hidden}
+.pf{height:100%;background:var(--ac);border-radius:999px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+
+/* ── Question card ── */
+.qc{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rl);padding:1.25rem 1rem;margin-bottom:.875rem;position:relative;overflow:hidden}
+.qc::before{content:'';position:absolute;top:0;left:0;right:0;height:2.5px;background:var(--cc,var(--ac))}
+.qm{display:flex;align-items:center;gap:7px;margin-bottom:.75rem;flex-wrap:wrap}
+.cb{font-size:.62rem;font-weight:700;font-family:'Space Mono',monospace;padding:3px 8px;border-radius:4px;letter-spacing:.04em;background:var(--cbg,var(--acd));color:var(--cc,var(--ac));border:1px solid var(--cc,var(--ac))}
+.rf{font-size:.62rem;color:var(--hi);font-family:'Space Mono',monospace}
+.qt{font-size:.9rem;font-weight:500;color:var(--tx);line-height:1.8;margin-bottom:1.1rem}
+
+/* ── Options ── */
+.os{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.op{display:flex;align-items:flex-start;gap:9px;padding:12px 11px;border-radius:var(--r);border:1px solid var(--bd);background:var(--sf2);color:var(--tx);font-size:.82rem;font-family:'Be Vietnam Pro',sans-serif;cursor:pointer;text-align:left;line-height:1.55;transition:border-color .15s,background .15s;width:100%;min-height:48px}
+.op:active:not(.dis){background:#252b3b;transform:scale(.99)}
+.ol{font-family:'Space Mono',monospace;font-size:.65rem;font-weight:700;min-width:22px;height:22px;border-radius:5px;background:var(--bd);color:var(--mu);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.op.ok{border-color:var(--gn);background:var(--gnd);color:var(--gn)}
+.op.ok .ol{background:var(--gn);color:#0a1a14}
+.op.wr{border-color:var(--rd);background:var(--rdd);color:var(--rd)}
+.op.wr .ol{background:var(--rd);color:#fff}
+.op.sc{border-color:var(--gn);background:var(--gnd);color:var(--gn);opacity:.7}
+.op.sc .ol{background:var(--gn);color:#0a1a14}
+.op.dis{cursor:default}
+
+/* ── Feedback ── */
+.fb{margin-top:1rem;padding:11px 13px;border-radius:var(--r);font-size:.8rem;line-height:1.7;display:none;border-left:3px solid transparent}
+.fb.show{display:block;animation:fi .2s ease}
+.fb.ok{background:var(--gnd);border-color:var(--gn);color:#86efac}
+.fb.wr{background:var(--rdd);border-color:var(--rd);color:#fca5a5}
+.fb strong{font-weight:700}
+@keyframes fi{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── Nav row ── */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:.25rem}
+.ns{font-size:.69rem;color:var(--mu);font-family:'Space Mono',monospace;text-align:center;flex:1}
+.btn{padding:10px 18px;border-radius:var(--r);border:1px solid var(--bd2);background:transparent;color:var(--tx);font-size:.8rem;font-family:'Be Vietnam Pro',sans-serif;font-weight:600;cursor:pointer;transition:all .15s;min-height:42px;display:flex;align-items:center}
+.btn:active:not(:disabled){transform:scale(.98)}
+.btn:disabled{opacity:.3;cursor:default}
+.btn.p{background:var(--ac);border-color:var(--ac);color:#fff}
+
+/* ── Score screen ── */
+.ss{text-align:center;padding:2rem .5rem}
+.sr{width:108px;height:108px;border-radius:50%;background:var(--sf);border:3px solid var(--ac);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 1.5rem;position:relative}
+.sr::after{content:'';position:absolute;inset:-8px;border-radius:50%;border:1px solid var(--bd)}
+.sn{font-family:'Space Mono',monospace;font-size:1.75rem;font-weight:700;color:var(--ac);line-height:1}
+.sp{font-size:.69rem;color:var(--mu);font-family:'Space Mono',monospace;margin-top:2px}
+.st{font-size:1.1rem;font-weight:700;color:var(--tx);margin-bottom:8px}
+.su{font-size:.8rem;color:var(--mu);margin-bottom:1.5rem;line-height:1.6}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:320px;margin:0 auto 1.5rem}
+.sb{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:12px 8px}
+.sb .v{font-family:'Space Mono',monospace;font-size:1.1rem;font-weight:700;line-height:1;margin-bottom:3px}
+.sb .l{font-size:.65rem;color:var(--mu)}
+.ss-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.gv{color:var(--gn)}.rv{color:var(--rd)}.av{color:var(--ac)}
+
+/* ── MOBILE (≤ 480px) ── */
+@media(max-width:480px){
+  .wrap{padding:0 .75rem 5rem}
+  header{padding:1rem 0 .875rem}
+  .hi{padding:0 .75rem;gap:.5rem}
+  .logo h1{font-size:.8rem}
+  .logo p{font-size:.63rem;max-width:200px}
+  .ls{font-size:.66rem;padding:4px 9px}
+  .frow{gap:4px}
+  .ft{font-size:.65rem;padding:5px 10px;min-height:30px}
+  .qc{padding:1rem .875rem}
+  .qt{font-size:.86rem;line-height:1.75}
+  .os{grid-template-columns:1fr}
+  .op{font-size:.84rem;padding:13px 11px;min-height:52px}
+  .fb{font-size:.79rem}
+  .nav{gap:6px}
+  .btn{padding:10px 14px;font-size:.78rem;min-height:44px}
+  .ns{font-size:.65rem;order:3;width:100%;text-align:center}
+  .sg{max-width:100%}
+  .sb .v{font-size:1rem}
+  .ss{padding:1.5rem .25rem}
+}
+
+/* ── VERY SMALL (≤ 360px) ── */
+@media(max-width:360px){
+  .logo p{display:none}
+  .ft{font-size:.62rem;padding:5px 8px}
+  .qt{font-size:.83rem}
+  .btn{padding:10px 12px;font-size:.75rem}
+}
+
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:2px}
+</style>
+</head>
+<body>
+<header>
+  <div class="hi">
+    <div class="logo">
+      <h1>QLDA_CNTT — Quiz 110 Câu</h1>
+      <p>Giữ nguyên câu hỏi đề cương · Chương 1 (30) · Chương 2 (30) · Chương 3 (20) · Chương 4 (20)</p>
+    </div>
+    <div class="ls"><span id="lr">0</span> đúng / <span id="ld">0</span> câu</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="frow">
+    <button class="ft a" data-ch="all" onclick="fc(this,'all')">Tất cả (110)</button>
+    <button class="ft" data-ch="1" onclick="fc(this,'1')">Chương 1 (30)</button>
+    <button class="ft" data-ch="2" onclick="fc(this,'2')">Chương 2 (30)</button>
+    <button class="ft" data-ch="3" onclick="fc(this,'3')">Chương 3 (20)</button>
+    <button class="ft" data-ch="4" onclick="fc(this,'4')">Chương 4 (20)</button>
+  </div>
+  <div class="pw">
+    <div class="pm"><span id="ql">Câu 1 / 110</span><span id="qp">0%</span></div>
+    <div class="pb"><div class="pf" id="pf" style="width:0%"></div></div>
+  </div>
+  <div id="qm"></div>
+</div>
+
+<script>
+const CM={
+  '1':{color:'#a78bfa',bg:'#1e1633',label:'Chương 1 — Tổng quan'},
+  '2':{color:'#38bdf8',bg:'#0d1e2e',label:'Chương 2 — Xác định DA'},
+  '3':{color:'#34d399',bg:'#0a2018',label:'Chương 3 — Lập kế hoạch'},
+  '4':{color:'#fb923c',bg:'#2a1608',label:'Chương 4 — Tích hợp'},
+};
+
+const ALL=[
+// ── CHƯƠNG 1: TỔNG QUAN VỀ QUẢN LÝ DỰ ÁN PHẦN MỀM ──
+{ch:'1',n:1,
+q:'Giải thích vai trò của việc quản lý dự án hiệu quả trong việc đảm bảo thành công của một dự án.',
+opts:['Chỉ cần đội ngũ kỹ thuật giỏi là đủ để dự án thành công mà không cần QLDA','QLDA hiệu quả giúp hoàn thành dự án đúng phạm vi, đúng thời hạn và trong ngân sách, đảm bảo đáp ứng yêu cầu của các bên liên quan','QLDA chỉ quan trọng với dự án lớn, dự án nhỏ không cần','Vai trò chính của QLDA là kiểm soát nhân sự và lương thưởng'],
+ans:1,
+exp:'QLDA hiệu quả đảm bảo dự án đạt được mục tiêu trong ba ràng buộc: phạm vi đúng, thời gian đúng hạn, ngân sách không vượt. Thiếu QLDA, dự án dễ bị trễ, vượt ngân sách, sản phẩm không đúng yêu cầu – đây là "tam giác thành công" cốt lõi.'},
+
+{ch:'1',n:2,
+q:'Định nghĩa "dự án" và phân biệt với các hoạt động vận hành thường ngày của một tổ chức.',
+opts:['Dự án là hoạt động lặp đi lặp lại để duy trì sản xuất hàng ngày','Dự án là nỗ lực tạm thời và duy nhất nhằm tạo ra sản phẩm, dịch vụ hoặc kết quả riêng biệt; khác hoạt động vận hành ở chỗ có điểm kết thúc và không lặp lại','Dự án và vận hành không có sự khác biệt rõ ràng','Dự án là bất kỳ công việc nào cần hơn 2 người thực hiện'],
+ans:1,
+exp:'Dự án: TẠMTHỜI (có điểm bắt đầu và kết thúc xác định) + DUY NHẤT (tạo ra sản phẩm/kết quả chưa từng có). Vận hành: LIÊN TỤC và LẶP LẠI. Ví dụ: xây dựng phần mềm mới = dự án; vận hành hệ thống đó hàng ngày = vận hành.'},
+
+{ch:'1',n:3,
+q:'Trình bày các thuộc tính cơ bản của một dự án và giải thích vì sao chúng quan trọng.',
+opts:['Thuộc tính cơ bản: tính lặp lại, tính ổn định và tính liên tục','Thuộc tính cơ bản: tính tạm thời, tính duy nhất và sự không chắc chắn/rủi ro; chúng quan trọng vì quyết định cách quản lý và lập kế hoạch','Chỉ có một thuộc tính quan trọng: ngân sách','Thuộc tính cơ bản không ảnh hưởng đến cách quản lý dự án'],
+ans:1,
+exp:'Ba thuộc tính cơ bản: (1) Tạm thời – có điểm kết thúc xác định; (2) Duy nhất – tạo ra kết quả khác biệt; (3) Không chắc chắn/rủi ro – luôn có yếu tố bất định. Chúng quan trọng vì quyết định cách PM lập kế hoạch, quản lý rủi ro và đo lường thành công.'},
+
+{ch:'1',n:4,
+q:'Phân tích khái niệm "quản lý dự án" và các yếu tố chính để đáp ứng yêu cầu của dự án.',
+opts:['Quản lý dự án chỉ là theo dõi tiến độ hàng ngày','Quản lý dự án là áp dụng kiến thức, kỹ năng, công cụ và kỹ thuật vào hoạt động dự án để đáp ứng yêu cầu trong phạm vi, thời gian và ngân sách','Quản lý dự án chỉ liên quan đến quản lý nhân sự','Quản lý dự án là viết tài liệu và báo cáo cho cấp trên'],
+ans:1,
+exp:'Theo PMBoK: QLDA = áp dụng kiến thức (lý thuyết) + kỹ năng (thực hành) + công cụ (MS Project, Gantt...) + kỹ thuật (WBS, CPM...) vào các hoạt động dự án. Yếu tố chính: phạm vi rõ ràng, lịch trình khả thi, ngân sách đủ, nguồn lực phù hợp và truyền thông hiệu quả.'},
+
+{ch:'1',n:5,
+q:'So sánh và đối chiếu "quản lý dự án", "quản lý chương trình" và "quản lý danh mục dự án".',
+opts:['Ba khái niệm này hoàn toàn giống nhau, chỉ khác tên gọi','Quản lý dự án: một dự án cụ thể; Quản lý chương trình: nhóm dự án liên quan để đạt lợi ích chiến lược; Quản lý danh mục: tất cả dự án của tổ chức để tối ưu hóa đầu tư','Quản lý danh mục chỉ là quản lý tài liệu dự án','Quản lý chương trình nhỏ hơn quản lý dự án'],
+ans:1,
+exp:'Từ hẹp đến rộng: Dự án (Project) → Chương trình (Program = nhóm dự án liên quan, lợi ích chiến lược lớn hơn) → Danh mục (Portfolio = toàn bộ dự án/chương trình của tổ chức, tối ưu hóa đầu tư theo chiến lược). PM quản lý ngày-ngày; Program Manager quản lý liên kết giữa các DA; Portfolio Manager quản lý giá trị kinh doanh tổng thể.'},
+
+{ch:'1',n:6,
+q:'Nêu các đặc điểm chính của một dự án công nghệ thông tin (CNTT).',
+opts:['Dự án CNTT giống hệt dự án xây dựng, không có gì đặc biệt','Dự án CNTT có sản phẩm vô hình, công nghệ thay đổi nhanh, yêu cầu thường không rõ ràng từ đầu và dễ bị scope creep','Dự án CNTT không có rủi ro kỹ thuật','Dự án CNTT luôn nhỏ và đơn giản hơn các loại dự án khác'],
+ans:1,
+exp:'Đặc điểm dự án CNTT: (1) Sản phẩm VÔ HÌNH (phần mềm, dữ liệu); (2) Công nghệ THAY ĐỔI NHANH; (3) Yêu cầu thường MƠ HỒ ban đầu; (4) Dễ bị SCOPE CREEP (thêm tính năng); (5) Phụ thuộc vào con người (kỹ năng cá nhân); (6) Khó đo lường tiến độ chính xác.'},
+
+{ch:'1',n:7,
+q:'Cho ví dụ về các dự án không thuộc lĩnh vực CNTT và phân tích lý do chúng không được coi là dự án CNTT.',
+opts:['Phát triển app di động không phải dự án CNTT','Xây cầu, xây bệnh viện, tổ chức sự kiện không phải dự án CNTT vì không liên quan đến phần mềm, hệ thống thông tin hoặc hạ tầng kỹ thuật số','Mọi dự án hiện đại đều là dự án CNTT','Dự án nghiên cứu khoa học là dự án CNTT'],
+ans:1,
+exp:'Ví dụ không phải CNTT: xây cầu (dân dụng), sản xuất ô tô (chế tạo), tổ chức hội nghị (sự kiện), xây bệnh viện (y tế/xây dựng). Lý do: không tạo ra phần mềm, hệ thống thông tin hay hạ tầng kỹ thuật số làm sản phẩm chính, dù có thể sử dụng CNTT như công cụ hỗ trợ.'},
+
+{ch:'1',n:8,
+q:'Phân loại các loại dự án và giải thích từng loại với ví dụ minh họa.',
+opts:['Chỉ có một loại dự án duy nhất','Dự án phân loại theo: lĩnh vực (CNTT, xây dựng, nghiên cứu); quy mô (nhỏ/vừa/lớn); phương pháp (Agile, Waterfall); mục tiêu (nội bộ/khách hàng bên ngoài)','Phân loại dự án chỉ dựa vào ngân sách','Chỉ phân loại theo thời gian thực hiện'],
+ans:1,
+exp:'Phân loại theo lĩnh vực: phần mềm (VD: hệ thống ERP), phần cứng (VD: triển khai server), hạ tầng mạng (VD: cáp quang), đào tạo (VD: đào tạo nhân viên). Theo quy mô: nhỏ (<6 tháng, <5 người), vừa, lớn (>2 năm, >50 người). Theo phương pháp: Waterfall (tuần tự), Agile (linh hoạt, lặp vòng).'},
+
+{ch:'1',n:9,
+q:'Mô tả cấu trúc tổ chức dự án và các loại hình tổ chức thường gặp.',
+opts:['Chỉ có một loại cấu trúc tổ chức dự án','Ba loại chính: tổ chức chức năng (theo phòng ban), tổ chức theo dự án (PM toàn quyền) và tổ chức ma trận (kết hợp cả hai)','Cấu trúc tổ chức không ảnh hưởng đến dự án','Tổ chức dự án luôn phải do CEO trực tiếp quản lý'],
+ans:1,
+exp:'Ba loại: (1) Chức năng (Functional): nhân viên theo phòng ban chuyên môn, PM ít quyền; (2) Theo dự án (Projectized): PM toàn quyền, nhóm riêng biệt; (3) Ma trận (Matrix): nhân viên báo cáo cả PM lẫn trưởng phòng, có 3 mức (yếu/cân bằng/mạnh). Mỗi loại có ưu/nhược điểm riêng.'},
+
+{ch:'1',n:10,
+q:'Tại sao việc xây dựng WBS (Work Breakdown Structure) là một bước quan trọng trong quản lý dự án?',
+opts:['WBS chỉ là hình thức, không có giá trị thực tiễn','WBS phân rã dự án thành các phần nhỏ có thể quản lý được, là nền tảng để ước lượng chi phí, xây dựng lịch trình và xác định trách nhiệm','WBS chỉ cần thiết cho dự án lớn hơn 1 năm','WBS thay thế hoàn toàn vai trò của kế hoạch dự án'],
+ans:1,
+exp:'WBS quan trọng vì: (1) Buộc PM xác định TẤT CẢ công việc cần làm (không bỏ sót); (2) Là cơ sở ước lượng CHI PHÍ chính xác; (3) Cơ sở xây dựng LỊCH TRÌNH; (4) Cơ sở phân công TRÁCH NHIỆM; (5) Cơ sở kiểm soát TIẾN ĐỘ. Không có WBS tốt = kế hoạch không tin cậy.'},
+
+{ch:'1',n:11,
+q:'Phân tích các yếu tố cần thiết để quản lý hiệu quả một dự án cơ sở hạ tầng CNTT.',
+opts:['Chỉ cần đội kỹ thuật giỏi là đủ','Cần kết hợp: năng lực kỹ thuật, quản lý thay đổi tổ chức, kế hoạch bảo mật, phương án dự phòng, giao tiếp người dùng và kiểm soát chất lượng','Chỉ cần ngân sách đủ','Chỉ cần mua thiết bị chất lượng cao'],
+ans:1,
+exp:'Dự án hạ tầng CNTT cần: (1) Đội KỸ THUẬT chuyên môn cao; (2) Quản lý THAY ĐỔI tổ chức (user adoption); (3) Kế hoạch BẢO MẬT và tuân thủ; (4) Phương án DỰ PHÒNG (backup, failover); (5) Giao tiếp và đào tạo NGƯỜI DÙNG; (6) Kiểm soát CHẤT LƯỢNG và kiểm thử kỹ lưỡng trước triển khai.'},
+
+{ch:'1',n:12,
+q:'So sánh các đặc điểm của công việc điều hành và công việc dự án trong quản lý dự án.',
+opts:['Công việc điều hành và dự án giống nhau hoàn toàn','Công việc dự án: tạm thời, duy nhất, có điểm kết thúc; Công việc điều hành: liên tục, lặp lại, duy trì hoạt động hàng ngày của tổ chức','Công việc điều hành phức tạp hơn dự án','Công việc dự án không cần quản lý'],
+ans:1,
+exp:'Đối lập: Dự án = TẠMTHỜI + DUY NHẤT + có kết thúc + tạo ra cái mới. Điều hành = LIÊN TỤC + LẶP LẠI + không có kết thúc + duy trì cái đã có. Ví dụ: Xây dựng phần mềm = dự án; Hỗ trợ kỹ thuật phần mềm đó hàng ngày = điều hành. Tổ chức cần cả hai.'},
+
+{ch:'1',n:13,
+q:'Tính tạm thời trong dự án có ý nghĩa gì? Đưa ra các ví dụ minh họa.',
+opts:['Tạm thời nghĩa là dự án chỉ kéo dài vài ngày','Tạm thời nghĩa là dự án có điểm bắt đầu và điểm kết thúc xác định, dù thời gian có thể dài nhiều năm','Tạm thời nghĩa là sản phẩm dự án chỉ tồn tại ngắn hạn','Tạm thời nghĩa là nhóm dự án có thể giải tán bất cứ lúc nào'],
+ans:1,
+exp:'"Tạm thời" KHÔNG có nghĩa là ngắn. Nghĩa là: có điểm BẮT ĐẦU và KẾTTHÚC xác định. Ví dụ: Dự án xây cầu (3 năm) = tạm thời vì có ngày khánh thành; Phần mềm ERP (2 năm) = tạm thời vì có ngày go-live; Sau đó chuyển sang vận hành (không có điểm kết thúc). Sản phẩm tạo ra thường tồn tại lâu dài.'},
+
+{ch:'1',n:14,
+q:'Đặc điểm duy nhất của một dự án là gì? Giải thích bằng ví dụ thực tế.',
+opts:['Duy nhất nghĩa là chỉ có một PM quản lý','Duy nhất nghĩa là sản phẩm/dịch vụ/kết quả tạo ra khác biệt với mọi thứ đã tồn tại trước đó','Duy nhất nghĩa là không ai khác làm được','Duy nhất nghĩa là dự án chỉ thực hiện tại một địa điểm'],
+ans:1,
+exp:'"Duy nhất" = sản phẩm KHÁC BIỆT, không phải bản sao y hệt. Ví dụ: Hai website bán hàng đều là "dự án phát triển website" nhưng mỗi cái có giao diện, tính năng, cơ sở dữ liệu, người dùng mục tiêu khác nhau → vẫn là "duy nhất". Dù có quy trình tương tự, sản phẩm cuối không bao giờ hoàn toàn giống nhau.'},
+
+{ch:'1',n:15,
+q:'Bộ ba ràng buộc trong quản lý dự án gồm những yếu tố nào? Phân tích mối quan hệ giữa chúng.',
+opts:['Chi phí, chất lượng, nhân lực','Phạm vi, thời gian, chi phí; thay đổi một yếu tố sẽ tác động đến ít nhất một yếu tố còn lại','Khách hàng, nhà tài trợ, PM','Rủi ro, chất lượng, truyền thông'],
+ans:1,
+exp:'"Tam giác ràng buộc": Phạm vi – Thời gian – Chi phí. Mối quan hệ: (1) Tăng phạm vi → cần thêm thời gian HOẶC chi phí; (2) Rút ngắn thời gian → phải tăng chi phí HOẶC giảm phạm vi; (3) Giảm chi phí → kéo dài thời gian HOẶC cắt phạm vi. Không thể tối ưu cả ba cùng lúc – PM phải biết ưu tiên nào quan trọng nhất.'},
+
+{ch:'1',n:16,
+q:'Trình bày các loại tài nguyên phi con người thường sử dụng trong dự án CNTT.',
+opts:['Chỉ có máy tính là tài nguyên phi con người','Phần cứng (server, thiết bị mạng), phần mềm (licenses, tools), hạ tầng mạng, cơ sở dữ liệu, không gian làm việc và ngân sách','Chỉ cần ngân sách, không cần tài nguyên khác','Tài nguyên phi con người không quan trọng bằng nhân lực'],
+ans:1,
+exp:'Tài nguyên phi con người trong CNTT: (1) PHẦN CỨNG: server, máy tính, thiết bị mạng, router, switch; (2) PHẦN MỀM: licenses, IDE, công cụ quản lý; (3) HẠ TẦNG: mạng LAN/WAN, internet, cloud; (4) DỮ LIỆU: cơ sở dữ liệu, backup; (5) KHÔNG GIAN: phòng lab, văn phòng; (6) NGÂN SÁCH: tiền mặt, hạn mức chi tiêu.'},
+
+{ch:'1',n:17,
+q:'Giải thích sự khác biệt giữa dự án đào tạo nguồn nhân lực và dự án xây dựng cơ sở hạ tầng.',
+opts:['Hai loại dự án này hoàn toàn giống nhau','Đào tạo nhân lực tạo ra kết quả vô hình (kỹ năng, kiến thức) khó đo lường; hạ tầng tạo ra kết quả hữu hình (thiết bị, mạng) dễ kiểm tra và bàn giao','Dự án hạ tầng luôn đắt hơn đào tạo','Đào tạo không phải dự án thực sự'],
+ans:1,
+exp:'Khác biệt chính: Đào tạo: kết quả VÔ HÌNH (kỹ năng trong đầu nhân viên), khó đo lường ("nhân viên biết gì thêm?"), tác động dài hạn qua năng suất. Hạ tầng: kết quả HỮU HÌNH (server, cáp, thiết bị), dễ kiểm tra vật lý, bàn giao rõ ràng. Cả hai đều có điểm kết thúc (tạm thời) và kết quả riêng biệt (duy nhất).'},
+
+{ch:'1',n:18,
+q:'Khái niệm "phạm vi dự án" là gì? Vì sao việc xác định rõ phạm vi lại quan trọng?',
+opts:['Phạm vi là thời gian cần để hoàn thành dự án','Phạm vi là tập hợp công việc và sản phẩm bàn giao của dự án; xác định rõ giúp ngăn scope creep và kiểm soát chi phí, thời gian','Phạm vi chỉ là ngân sách được phân bổ','Phạm vi không cần xác định sớm, có thể thêm sau'],
+ans:1,
+exp:'Phạm vi = TẤT CẢ công việc cần làm và sản phẩm cần bàn giao. Tầm quan trọng: (1) Ngăn SCOPE CREEP (yêu cầu mới liên tục được thêm vào); (2) Là cơ sở ước lượng thời gian và chi phí; (3) Là tiêu chí đánh giá "hoàn thành" của dự án; (4) Tạo sự nhất trí giữa PM, khách hàng và nhóm dự án.'},
+
+{ch:'1',n:19,
+q:'Mô tả các giai đoạn chính trong quy trình quản lý dự án CNTT.',
+opts:['Chỉ có 2 giai đoạn: lập kế hoạch và thực hiện','5 nhóm tiến trình: Khởi động → Lập kế hoạch → Thực thi → Giám sát & Kiểm soát (xuyên suốt) → Kết thúc','Chỉ có phân tích và thiết kế','Chỉ cần thực thi và kiểm thử'],
+ans:1,
+exp:'Theo PMBoK – 5 nhóm tiến trình: (1) Khởi động (Initiating): phê duyệt dự án, Project Charter; (2) Lập kế hoạch (Planning): WBS, lịch trình, ngân sách, quản lý rủi ro; (3) Thực thi (Executing): xây dựng sản phẩm; (4) Giám sát & Kiểm soát (M&C): theo dõi và điều chỉnh liên tục; (5) Kết thúc (Closing): nghiệm thu, bàn giao, lessons learned.'},
+
+{ch:'1',n:20,
+q:'Những kỹ năng và năng lực cần thiết đối với một nhà quản lý dự án hiệu quả là gì?',
+opts:['Chỉ cần kỹ năng kỹ thuật chuyên sâu','Lãnh đạo, truyền thông, ra quyết định, quản lý xung đột, lập kế hoạch và đủ hiểu biết kỹ thuật để phối hợp với chuyên gia','Chỉ cần kinh nghiệm nhiều năm trong lĩnh vực','Chỉ cần biết sử dụng phần mềm MS Project'],
+ans:1,
+exp:'PM hiệu quả cần: (1) LÃNH ĐẠO: tạo động lực, định hướng; (2) TRUYỀN THÔNG: giao tiếp rõ ràng, kịp thời với mọi bên; (3) RA QUYẾT ĐỊNH: trong điều kiện không đủ thông tin; (4) QUẢN LÝ XUNG ĐỘT: giải quyết mâu thuẫn; (5) LẬP KẾ HOẠCH: tư duy hệ thống; (6) KỸTHUẬT: hiểu đủ để làm việc với chuyên gia; (7) ĐÀM PHÁN: nguồn lực và ưu tiên.'},
+
+{ch:'1',n:21,
+q:'Phân tích mục tiêu của việc quản lý dự án và những lợi ích khi quản lý dự án thành công.',
+opts:['Mục tiêu duy nhất là tiết kiệm chi phí','QLDA nhằm hoàn thành dự án đúng phạm vi, thời gian, ngân sách; lợi ích: sản phẩm đúng chất lượng, tạo giá trị cho tổ chức, xây dựng uy tín nhóm','Mục tiêu là làm hài lòng PM','QLDA không có lợi ích cụ thể'],
+ans:1,
+exp:'Mục tiêu QLDA: hoàn thành trong tam giác ràng buộc (phạm vi/thời gian/chi phí) + đáp ứng yêu cầu chất lượng. Lợi ích khi thành công: (1) Sản phẩm đúng chất lượng đáp ứng nhu cầu; (2) Hoàn thành đúng hạn; (3) Không vượt ngân sách; (4) Tạo giá trị thực cho tổ chức; (5) Xây dựng uy tín nhóm; (6) Tăng sự hài lòng của stakeholders.'},
+
+{ch:'1',n:22,
+q:'Nêu các rủi ro chính có thể xảy ra trong một dự án CNTT và cách quản lý chúng.',
+opts:['Dự án CNTT hiện đại không có rủi ro','Rủi ro chính: thay đổi yêu cầu, công nghệ lỗi thời, nhân sự nghỉ việc, ước lượng sai, scope creep; quản lý bằng nhận diện sớm, đánh giá và lập kế hoạch ứng phó','Rủi ro chỉ là vấn đề kỹ thuật','Cách quản lý duy nhất là mua bảo hiểm'],
+ans:1,
+exp:'Rủi ro phổ biến CNTT: (1) Yêu cầu thay đổi liên tục; (2) Công nghệ lỗi thời giữa chừng; (3) Nhân sự chủ chốt nghỉ việc; (4) Ước lượng thời gian/chi phí sai; (5) Scope creep. Quản lý: (a) Nhận diện sớm (brainstorm, checklist); (b) Đánh giá xác suất × tác động; (c) Lập kế hoạch ứng phó (tránh/giảm/chuyển/chấp nhận); (d) Theo dõi liên tục.'},
+
+{ch:'1',n:23,
+q:'Giải thích vai trò của tài liệu đặc tả chức năng trong các giai đoạn dự án.',
+opts:['Tài liệu đặc tả chức năng chỉ cần thiết ở giai đoạn cuối','Đặc tả chức năng là cầu nối giữa yêu cầu khách hàng và thiết kế kỹ thuật, là cơ sở phát triển và kiểm thử xuyên suốt dự án','Đặc tả chức năng thay thế hoàn toàn code','Chỉ developer mới cần đọc tài liệu này'],
+ans:1,
+exp:'Đặc tả chức năng (Functional Specification): (1) Giai đoạn phân tích: ghi lại yêu cầu chi tiết "hệ thống cần làm GÌ"; (2) Giai đoạn thiết kế: cơ sở cho kiến trúc kỹ thuật; (3) Giai đoạn phát triển: developer tham chiếu xây dựng; (4) Giai đoạn kiểm thử: tiêu chí để viết test case; (5) Nghiệm thu: tiêu chí chấp nhận với khách hàng.'},
+
+{ch:'1',n:24,
+q:'Các nhà quản lý dự án cần làm gì để đảm bảo các công việc của dự án được bao quát đầy đủ?',
+opts:['Chỉ cần dựa vào kinh nghiệm cá nhân của PM','Xây dựng WBS chi tiết với sự tham gia của tất cả các bên liên quan để không bỏ sót bất kỳ công việc nào','Sao chép WBS từ dự án cũ','Chỉ cần liệt kê các tính năng phần mềm'],
+ans:1,
+exp:'Để đảm bảo bao quát đầy đủ: (1) Xây dựng WBS với SỰ THAM GIA của PM + khách hàng + kỹ thuật + nhà tài trợ (nhiều góc nhìn); (2) Dùng kỹ thuật decomposition từ trên xuống; (3) Review WBS với chuyên gia; (4) So sánh với dự án tương tự; (5) Dùng checklist template ngành. Nhiều người = ít bỏ sót.'},
+
+{ch:'1',n:25,
+q:'Phân biệt giữa "kế hoạch quản lý dự án ban đầu" và "kế hoạch triển khai".',
+opts:['Hai tài liệu này hoàn toàn giống nhau','Kế hoạch QLDA ban đầu là tổng thể, được phê duyệt; kế hoạch triển khai chi tiết hóa cách thực hiện từng giai đoạn cụ thể','Kế hoạch triển khai chỉ dành cho bộ phận kỹ thuật','Kế hoạch ban đầu do khách hàng lập'],
+ans:1,
+exp:'Kế hoạch QLDA ban đầu: tài liệu TỔNG THỂ được phê duyệt chính thức, định nghĩa mục tiêu, phạm vi, lịch trình tổng quát, ngân sách, cách thức quản lý. Kế hoạch triển khai: CHI TIẾT HÓA từng bước thực hiện cụ thể cho giai đoạn sắp tới, bao gồm ai làm gì, khi nào, cần gì. Kế hoạch ban đầu → baseline; Kế hoạch triển khai → hướng dẫn hành động hàng ngày.'},
+
+{ch:'1',n:26,
+q:'Mô tả những điểm khác biệt giữa các giai đoạn "xác định yêu cầu" và "thiết kế" trong quản lý dự án.',
+opts:['Hai giai đoạn này có thể gộp chung','Xác định yêu cầu: trả lời "HỆ THỐNG CẦN LÀM GÌ" (what); Thiết kế: trả lời "LÀM NHƯ THẾ NÀO" (how)','Thiết kế phải đến trước xác định yêu cầu','Cả hai đều do lập trình viên thực hiện'],
+ans:1,
+exp:'Xác định yêu cầu (Requirements): PHÂN TÍCH nhu cầu người dùng, ghi lại "hệ thống cần làm GÌ" – danh sách tính năng, quy trình nghiệp vụ, tiêu chí chấp nhận. Thiết kế (Design): KIẾN TRÚC "làm NHƯ THẾ NÀO" – cấu trúc database, giao diện UI/UX, luồng xử lý, kiến trúc hệ thống. Sai ở yêu cầu → thiết kế và code đều sai.'},
+
+{ch:'1',n:27,
+q:'Kỹ năng ra quyết định đóng vai trò quan trọng như thế nào trong quản lý dự án?',
+opts:['PM không cần ra quyết định vì đã có quy trình cố định','PM liên tục phải ra quyết định trong điều kiện không chắc chắn và thông tin không đầy đủ; quyết định sai ở thời điểm quan trọng có thể ảnh hưởng nghiêm trọng đến dự án','Chỉ cần ra quyết định khi có vấn đề lớn','Quyết định của PM không quan trọng bằng quyết định của nhà tài trợ'],
+ans:1,
+exp:'PM ra quyết định LIÊN TỤC: ưu tiên công việc nào? Thêm người hay rút ngắn phạm vi khi trễ tiến độ? Chấp nhận rủi ro hay tốn chi phí phòng ngừa? Cân bằng lợi ích các bên? Đặc biệt: ra quyết định trong điều kiện KHÔNG ĐỦ THÔNG TIN và thời gian có hạn là thách thức lớn nhất. Quyết định sai ở thời điểm then chốt = thiệt hại lớn.'},
+
+{ch:'1',n:28,
+q:'Tại sao việc xác định rõ ràng khách hàng và nhà tài trợ lại quan trọng trong việc triển khai dự án?',
+opts:['Chỉ cần xác định để ký hợp đồng','Xác định rõ ai cấp ngân sách (nhà tài trợ), ai là người dùng cuối (khách hàng) và ai có quyền phê duyệt thay đổi – tránh mâu thuẫn và trễ quyết định','Chỉ cần biết tên và email của họ','Không cần phân biệt hai vai trò này'],
+ans:1,
+exp:'Nhà tài trợ (Sponsor): cấp NGÂN SÁCH và QUYỀN LỰC tổ chức. Khách hàng (Customer/User): sử dụng sản phẩm. Xác định rõ để: (1) Biết ai phê duyệt thay đổi (Sponsor); (2) Biết ai validate yêu cầu (Customer); (3) Tránh mâu thuẫn khi Sponsor muốn cắt chi phí nhưng Customer muốn thêm tính năng; (4) Tránh trễ quyết định vì không rõ ai có thẩm quyền.'},
+
+{ch:'1',n:29,
+q:'Phân tích các yếu tố cần thiết trong việc lập kế hoạch quản lý rủi ro.',
+opts:['Chỉ cần liệt kê rủi ro là đủ','Cần: nhận diện rủi ro sớm, đánh giá xác suất và tác động, lập kế hoạch ứng phó cho từng rủi ro ưu tiên và theo dõi liên tục','Chỉ cần mua bảo hiểm','Chỉ quản lý rủi ro kỹ thuật'],
+ans:1,
+exp:'Lập kế hoạch rủi ro gồm: (1) NHẬN DIỆN: brainstorm, checklist, phỏng vấn chuyên gia – càng nhiều người tham gia càng tốt; (2) ĐÁNH GIÁ: xác suất × tác động = mức độ ưu tiên; (3) KẾ HOẠCH ỨNG PHÓ: tránh (avoid) / giảm (mitigate) / chuyển giao (transfer) / chấp nhận (accept); (4) THEO DÕI: cập nhật register rủi ro định kỳ.'},
+
+{ch:'1',n:30,
+q:'Giải thích mối quan hệ giữa chi phí, thời gian và phạm vi trong việc tối ưu hóa kết quả dự án.',
+opts:['Ba yếu tố hoàn toàn độc lập với nhau','Thay đổi một yếu tố sẽ tác động đến ít nhất một yếu tố còn lại; tối ưu hóa đòi hỏi cân bằng và đánh đổi có chủ đích dựa trên ưu tiên của nhà tài trợ','Chỉ chi phí ảnh hưởng đến kết quả','Thời gian không bao giờ ảnh hưởng đến chi phí'],
+ans:1,
+exp:'"Tam giác vàng" QLDA: Phạm vi – Thời gian – Chi phí ràng buộc lẫn nhau. Để tối ưu: PM cần biết ưu tiên (Time? Cost? Scope?) → đánh đổi có chủ đích. Ví dụ thực tế: Nếu deadline cứng → có thể cần thêm ngân sách HOẶC giảm phạm vi. Không có "silver bullet" tối ưu cả ba – đây là nghệ thuật cân bằng của QLDA.'},
+
+// ── CHƯƠNG 2: XÁC ĐỊNH DỰ ÁN ──
+{ch:'2',n:1,
+q:'Phân tích ưu nhược điểm của các loại cơ cấu tổ chức trong quản lý dự án.',
+opts:['Tất cả cơ cấu tổ chức đều hoàn hảo','Chức năng: ưu-chuyên môn sâu, nhược-PM ít quyền; Theo dự án: ưu-PM toàn quyền, nhược-chi phí cao; Ma trận: ưu-cân bằng, nhược-xung đột quyền lực','Cơ cấu tổ chức không ảnh hưởng đến dự án','Chỉ có tổ chức chức năng là hiệu quả'],
+ans:1,
+exp:'Chức năng: (+) Chuyên môn sâu, lộ trình sự nghiệp rõ; (-) PM ít quyền, khó huy động nguồn lực. Theo dự án: (+) PM toàn quyền, phản ứng nhanh; (-) Tốn kém, lo lắng sau dự án. Ma trận: (+) Cân bằng chuyên môn và linh hoạt; (-) Xung đột giữa PM và trưởng phòng, nhân viên báo cáo hai sếp. Không có loại hoàn hảo – chọn phù hợp ngữ cảnh.'},
+
+{ch:'2',n:2,
+q:'So sánh giữa tổ chức theo chức năng, tổ chức theo dự án và tổ chức theo ma trận.',
+opts:['Ba loại tổ chức này giống nhau','Chức năng: PM điều phối; Theo dự án: PM toàn quyền; Ma trận: PM chia quyền với trưởng phòng – mức độ quyền lực PM tăng dần từ chức năng đến theo dự án','Tổ chức ma trận là tổ chức chức năng cải tiến','Tổ chức theo dự án kém hiệu quả nhất'],
+ans:1,
+exp:'Từ ít quyền đến nhiều quyền của PM: Chức năng (PM như điều phối) → Ma trận yếu (PM hơi nhiều quyền hơn) → Ma trận cân bằng → Ma trận mạnh → Theo dự án (PM toàn quyền). Nhân viên trong chức năng: 100% thời gian cho phòng ban; Theo dự án: 100% cho dự án; Ma trận: chia thời gian giữa hai nơi.'},
+
+{ch:'2',n:3,
+q:'Giải thích tại sao tổ chức theo chức năng là loại hình tổ chức phổ biến nhất.',
+opts:['Vì PM có nhiều quyền lực nhất trong tổ chức này','Phù hợp với hầu hết doanh nghiệp truyền thống – nhân viên được nhóm theo chuyên môn, tạo hiệu quả chuyên môn và lộ trình sự nghiệp rõ ràng','Vì chi phí thấp nhất','Vì không cần PM chuyên nghiệp'],
+ans:1,
+exp:'Phổ biến vì: (1) Phù hợp với cách TỔ CHỨC TỰ NHIÊN của doanh nghiệp (kế toán, kỹ thuật, nhân sự...); (2) Tạo CHUYÊN MÔN SÂU trong mỗi lĩnh vực; (3) LỘ TRÌNH SỰ NGHIỆP rõ ràng cho nhân viên; (4) CHIA SẺ NGUỒN LỰC hiệu quả khi không có dự án; (5) QUEN THUỘC với hầu hết tổ chức đã tồn tại lâu năm.'},
+
+{ch:'2',n:4,
+q:'Mô tả các loại tổ chức ma trận và cách chúng áp dụng trong quản lý dự án.',
+opts:['Chỉ có một loại tổ chức ma trận duy nhất','Ba loại: Ma trận yếu (PM ít quyền hơn trưởng phòng), Ma trận cân bằng (quyền lực ngang nhau), Ma trận mạnh (PM nhiều quyền hơn) – áp dụng tùy văn hóa và nhu cầu tổ chức','Ma trận chỉ phù hợp với dự án CNTT','Ma trận mạnh luôn tốt hơn ma trận yếu'],
+ans:1,
+exp:'Ba mức ma trận: (1) YẾU: trưởng phòng chiếm ưu, PM chỉ điều phối bán thời gian → áp dụng khi chức năng vẫn là ưu tiên; (2) CÂN BẰNG: chia đều quyền lực → phổ biến nhất; (3) MẠNH: PM chi phối, nhóm dự án riêng → khi dự án là ưu tiên. Không có loại nào luôn tốt hơn – phụ thuộc nhu cầu chiến lược tổ chức.'},
+
+{ch:'2',n:5,
+q:'Thảo luận vai trò của ba ràng buộc chính trong quản lý dự án và cách chúng tác động lẫn nhau.',
+opts:['Ba ràng buộc không liên quan nhau','Phạm vi, Thời gian, Chi phí tạo "tam giác ràng buộc" – cải thiện một buộc phải đánh đổi ít nhất một yếu tố khác; PM cần cân bằng dựa trên ưu tiên nhà tài trợ','Chỉ chi phí ảnh hưởng đến kết quả','Ba ràng buộc có thể tối ưu đồng thời'],
+ans:1,
+exp:'Ba ràng buộc: PHẠM VI (Scope) – THỜI GIAN (Time) – CHI PHÍ (Cost). Tác động: thêm tính năng (tăng phạm vi) → cần thêm thời gian HOẶC chi phí; deadline sớm hơn → phải tăng nhân lực (chi phí) HOẶC cắt phạm vi; cắt ngân sách → kéo dài hoặc giảm phạm vi. PM phải biết ưu tiên: "fast, good, cheap – pick two."'},
+
+{ch:'2',n:6,
+q:'Nêu các lĩnh vực kiến thức chính trong quản lý dự án và phân tích ý nghĩa của từng lĩnh vực.',
+opts:['Chỉ có hai lĩnh vực: kỹ thuật và quản lý','PMBoK xác định 10 lĩnh vực: Tích hợp, Phạm vi, Thời gian, Chi phí, Chất lượng, Nhân lực, Truyền thông, Rủi ro, Mua sắm, Stakeholder – mỗi lĩnh vực quản lý một khía cạnh quan trọng','Chỉ cần quản lý chi phí và thời gian','Quản lý rủi ro không phải lĩnh vực kiến thức'],
+ans:1,
+exp:'10 lĩnh vực PMBoK: (1) Tích hợp: điều phối tổng thể; (2) Phạm vi: xác định công việc; (3) Thời gian: lịch trình; (4) Chi phí: ngân sách; (5) Chất lượng: tiêu chuẩn; (6) Nhân lực: quản lý nhóm; (7) Truyền thông: thông tin; (8) Rủi ro: phòng ngừa; (9) Mua sắm: nhà cung cấp; (10) Stakeholder: các bên liên quan. Mỗi lĩnh vực có quy trình riêng.'},
+
+{ch:'2',n:7,
+q:'Trình bày cách lập lịch trình trong lĩnh vực quản lý thời gian và vai trò của nó trong dự án.',
+opts:['Lịch trình chỉ là danh sách ngày hoàn thành','Lập lịch trình gồm: xác định công việc từ WBS, trình tự logic, ước lượng thời gian, phân bổ nguồn lực và tạo lịch biểu; vai trò là theo dõi tiến độ và phát hiện lệch lạc sớm','Chỉ cần ngày bắt đầu và ngày kết thúc','Lịch trình không thay đổi sau khi lập'],
+ans:1,
+exp:'Lập lịch trình gồm 5 bước: (1) Xác định CÔNG VIỆC từ WBS; (2) Xác định TRÌNH TỰ LOGIC (dependencies – công việc nào phải làm trước); (3) ƯỚC LƯỢNG thời gian mỗi công việc; (4) Phân bổ NGUỒN LỰC; (5) Tạo LỊCH BIỂU (Gantt chart, CPM). Vai trò: baseline để phát hiện lệch lạc, phân bổ nguồn lực tối ưu, xác định critical path.'},
+
+{ch:'2',n:8,
+q:'Phân biệt giữa quản lý chất lượng và quản lý tích hợp trong dự án.',
+opts:['Hai khái niệm giống nhau','Chất lượng: đảm bảo sản phẩm đáp ứng tiêu chuẩn đã cam kết; Tích hợp: điều phối tất cả lĩnh vực kiến thức thành một thể thống nhất trong suốt vòng đời dự án','Tích hợp chỉ liên quan đến phần mềm','Chất lượng không quan trọng bằng tiến độ'],
+ans:1,
+exp:'Chất lượng (Quality Management): đảm bảo sản phẩm ĐÁP ỨNG TIÊU CHUẨN đã cam kết – QA (đảm bảo quy trình đúng) và QC (kiểm tra sản phẩm). Tích hợp (Integration Management): "keo dính" – điều phối TẤT CẢ lĩnh vực kiến thức, đảm bảo khi thay đổi phạm vi thì lịch trình, ngân sách, rủi ro... đều được cập nhật đồng bộ.'},
+
+{ch:'2',n:9,
+q:'Mô tả các bước đảm bảo chất lượng của sản phẩm giao nộp trong dự án.',
+opts:['Chỉ kiểm thử lần cuối trước bàn giao','Bốn bước: lập kế hoạch chất lượng, đảm bảo chất lượng (QA) trong quá trình, kiểm soát chất lượng (QC) sản phẩm và cải tiến liên tục','Chỉ cần tuân thủ tiêu chuẩn ISO','Giao cho bên thứ ba kiểm tra'],
+ans:1,
+exp:'Đảm bảo chất lượng 4 bước: (1) LẬP KẾ HOẠCH: xác định tiêu chuẩn, quy trình, tiêu chí nghiệm thu; (2) ĐẢM BẢO (QA): kiểm tra quy trình đang thực hiện đúng không (audit, process review); (3) KIỂM SOÁT (QC): kiểm tra sản phẩm đầu ra (code review, testing, inspection); (4) CẢI TIẾN LIÊN TỤC: lessons learned để nâng cao quy trình cho lần sau.'},
+
+{ch:'2',n:10,
+q:'Thảo luận vai trò của quản lý tích hợp và những thách thức trong việc phối hợp các thành phần của dự án.',
+opts:['Tích hợp chỉ là ghép các module phần mềm','Tích hợp điều phối tất cả lĩnh vực kiến thức đảm bảo nhất quán; thách thức: khi một thành phần thay đổi, tất cả thành phần liên quan phải được cập nhật đồng bộ','Không có thách thức trong tích hợp','Tích hợp chỉ quan trọng ở giai đoạn kết thúc'],
+ans:1,
+exp:'Vai trò tích hợp: điều phối tất cả lĩnh vực (phạm vi, thời gian, chi phí, chất lượng...) thành tổng thể nhất quán. Thách thức: (1) Khi phạm vi thay đổi → phải update lịch trình, ngân sách, rủi ro, truyền thông đồng bộ; (2) Quản lý thay đổi (Change Control) phức tạp khi có nhiều bên; (3) Đảm bảo tất cả quyết định phù hợp với mục tiêu tổng thể dự án.'},
+
+{ch:'2',n:11,
+q:'Ai là nhà tài trợ trong dự án? Trình bày trách nhiệm của họ trong các giai đoạn khác nhau.',
+opts:['Nhà tài trợ chỉ là người cung cấp tiền','Nhà tài trợ là người có thẩm quyền trong tổ chức, chịu trách nhiệm phê duyệt dự án, cấp nguồn lực, giải quyết vấn đề vượt tầm PM và đảm bảo dự án phù hợp chiến lược','Nhà tài trợ không tham gia vào quá trình dự án','Nhà tài trợ chỉ xuất hiện ở lễ khai mạc và kết thúc'],
+ans:1,
+exp:'Nhà tài trợ (Sponsor) qua các giai đoạn: Khởi động: PHÊDUYỆT Project Charter, cấp ngân sách ban đầu. Lập kế hoạch: phê duyệt kế hoạch QLDA tổng thể. Thực thi: giải quyết VẤN ĐỀ vượt tầm PM (xung đột tổ chức, thiếu nguồn lực). Kiểm soát: phê duyệt THAY ĐỔI lớn. Kết thúc: chấp nhận NGHIỆM THU. Họ là "champion" của dự án trong tổ chức.'},
+
+{ch:'2',n:12,
+q:'Giải thích sự khác biệt giữa nhà tài trợ, khách hàng và các đối tác kinh doanh trong một dự án.',
+opts:['Ba vai trò này luôn là một người duy nhất','Nhà tài trợ: cấp ngân sách và thẩm quyền; Khách hàng: người dùng/hưởng lợi từ sản phẩm; Đối tác kinh doanh: tổ chức bên ngoài hỗ trợ thực hiện','Khách hàng và nhà tài trợ luôn là một','Đối tác kinh doanh không quan trọng'],
+ans:1,
+exp:'Ba vai trò khác nhau: NHÀTÀI TRỢ – có quyền lực, cấp tài chính, phê duyệt. KHÁCH HÀNG – nhận/sử dụng sản phẩm, đưa ra yêu cầu, nghiệm thu. ĐỐI TÁC KINH DOANH – tổ chức bên ngoài (công ty tư vấn, nhà cung cấp phần mềm) cung cấp chuyên môn mà tổ chức thiếu. Ví dụ: Sponsor = CEO; Customer = phòng kế toán dùng phần mềm; Partner = công ty triển khai.'},
+
+{ch:'2',n:13,
+q:'Vai trò của đại diện khách hàng hoặc người sử dụng trong việc đảm bảo chất lượng sản phẩm.',
+opts:['Đại diện khách hàng không có vai trò gì trong chất lượng','Đại diện khách hàng cung cấp yêu cầu chi tiết, tham gia kiểm thử chấp nhận (UAT) và xác nhận sản phẩm đáp ứng nhu cầu thực tế của người dùng','Chỉ ký nghiệm thu cuối cùng là đủ','Chỉ developer mới có thể đảm bảo chất lượng'],
+ans:1,
+exp:'Đại diện khách hàng/người dùng đóng vai trò quan trọng: (1) Giai đoạn phân tích: LÀMRÕ yêu cầu khi mơ hồ, tránh hiểu sai; (2) Giai đoạn phát triển: PHẢNHỒI prototype/demo sớm; (3) Kiểm thử: thực hiện UAT (User Acceptance Testing) từ góc độ người dùng thực tế; (4) Nghiệm thu: XÁC NHẬN sản phẩm đáp ứng nhu cầu thực tế (không chỉ về mặt kỹ thuật).'},
+
+{ch:'2',n:14,
+q:'Nhà cung cấp trong dự án là ai? Phân tích các yếu tố cần cân nhắc khi lựa chọn nhà cung cấp.',
+opts:['Nhà cung cấp chỉ là người bán phần cứng','Nhà cung cấp cung cấp hàng hóa/dịch vụ cho dự án; lựa chọn cần đánh giá năng lực kỹ thuật, kinh nghiệm, uy tín, giá cả, khả năng hỗ trợ và điều khoản hợp đồng','Chọn nhà cung cấp rẻ nhất là đủ','Nhà cung cấp không ảnh hưởng đến thành công dự án'],
+ans:1,
+exp:'Nhà cung cấp (Vendor/Supplier): cung cấp phần cứng, phần mềm, dịch vụ tư vấn, outsourcing... Tiêu chí lựa chọn: (1) NĂNG LỰC kỹ thuật (có làm được không?); (2) KINHNGHIỆM dự án tương tự; (3) UY TÍN thị trường (references); (4) GIÁ CẢ hợp lý (không phải rẻ nhất); (5) HỖ TRỢ sau bán hàng; (6) ĐIỀU KHOẢN hợp đồng rõ ràng (SLA, phạt vi phạm).'},
+
+{ch:'2',n:15,
+q:'Nhân viên dự án chịu trách nhiệm chính trong những hoạt động nào?',
+opts:['Nhân viên dự án chỉ cần theo lệnh PM','Nhân viên chịu trách nhiệm thực hiện công việc kỹ thuật được giao, báo cáo tiến độ trung thực, cộng tác với nhóm và đóng góp vào chất lượng sản phẩm','Nhân viên không cần báo cáo','Chỉ lead developer mới có trách nhiệm'],
+ans:1,
+exp:'Nhân viên dự án chịu trách nhiệm: (1) THỰC HIỆN công việc kỹ thuật được phân công theo WBS; (2) BÁO CÁO tiến độ trung thực và kịp thời (blockers, risks); (3) CỘNG TÁC với đồng nghiệp và các bộ phận liên quan; (4) TUÂN THỦ quy trình và chuẩn kỹ thuật; (5) ĐÓNG GÓP vào chất lượng sản phẩm; (6) Tham gia ĐÁNH GIÁ và cải tiến quy trình.'},
+
+{ch:'2',n:16,
+q:'Vai trò của chuyên gia hỗ trợ trong việc lập kế hoạch và thực hiện dự án.',
+opts:['Chuyên gia hỗ trợ không có vai trò gì','Chuyên gia hỗ trợ cung cấp kiến thức chuyên môn sâu cho các phần việc cụ thể mà nhóm chính không có, thường tham gia bán thời gian','Chuyên gia hỗ trợ quản lý toàn bộ nhóm','Chỉ cần chuyên gia ở giai đoạn kết thúc'],
+ans:1,
+exp:'Chuyên gia hỗ trợ (Subject Matter Expert – SME): VD: chuyên gia bảo mật, DBA, kiến trúc sư hệ thống, chuyên gia pháp lý. Vai trò: (1) LẬP KẾ HOẠCH: tư vấn phạm vi, kỹ thuật, ước lượng; (2) THỰC HIỆN: thực hiện phần việc chuyên biệt; (3) REVIEW: đánh giá thiết kế/giải pháp kỹ thuật. Thường tham gia BÁN THỜI GIAN – cần lập kế hoạch availability cẩn thận.'},
+
+{ch:'2',n:17,
+q:'Định nghĩa vòng đời dự án và phân tích các giai đoạn chính.',
+opts:['Vòng đời dự án chỉ có 2 giai đoạn','Vòng đời dự án là toàn bộ các giai đoạn từ khi bắt đầu đến kết thúc: Khởi động → Lập kế hoạch → Thực thi → Kiểm soát → Kết thúc','Vòng đời dự án không có giai đoạn lập kế hoạch','Vòng đời dự án chỉ kết thúc khi sản phẩm bị loại bỏ'],
+ans:1,
+exp:'Vòng đời dự án (Project Life Cycle) = toàn bộ hành trình từ ý tưởng đến kết thúc. Các giai đoạn: (1) KHỞI ĐỘNG: phê duyệt, Charter; (2) LẬP KẾ HOẠCH: WBS, lịch trình, ngân sách, rủi ro; (3) THỰC THI: xây dựng sản phẩm (tiêu tốn nhiều nguồn lực nhất); (4) KIỂM SOÁT: theo dõi và điều chỉnh liên tục; (5) KẾT THÚC: nghiệm thu, bàn giao, lessons learned.'},
+
+{ch:'2',n:18,
+q:'Trình bày các đặc tính cơ bản của vòng đời dự án và mối quan hệ giữa các giai đoạn.',
+opts:['Các giai đoạn hoàn toàn độc lập','Đặc tính: mỗi giai đoạn phụ thuộc đầu ra giai đoạn trước; chi phí tăng dần rồi giảm; rủi ro cao ở đầu giảm dần khi dự án tiến triển; thay đổi tốn kém hơn ở giai đoạn sau','Tất cả giai đoạn có cùng chi phí','Giai đoạn sau không sử dụng kết quả giai đoạn trước'],
+ans:1,
+exp:'Đặc tính vòng đời: (1) PHỤ THUỘC: đầu ra giai đoạn trước là đầu vào giai đoạn sau; (2) CHI PHÍ: thấp ở đầu → đỉnh cao ở thực thi → giảm dần; (3) NGUỒN LỰC: tương tự chi phí; (4) RỦI RO: cao nhất lúc bắt đầu (ít thông tin) → giảm dần khi dự án tiến triển; (5) CHI PHÍ THAY ĐỔI: thay đổi ở giai đoạn đầu rẻ hơn nhiều so với giai đoạn sau.'},
+
+{ch:'2',n:19,
+q:'Giải thích vai trò của các công ty đối tác kinh doanh trong việc phát triển và thực hiện dự án.',
+opts:['Đối tác chỉ cung cấp phần cứng','Đối tác cung cấp chuyên môn, dịch vụ hoặc sản phẩm mà tổ chức không có nội bộ, chia sẻ rủi ro và tăng tốc độ thực hiện dự án','Đối tác thay thế hoàn toàn nhóm nội bộ','Đối tác không ảnh hưởng đến tiến độ'],
+ans:1,
+exp:'Đối tác kinh doanh (VD: công ty tư vấn, ISV, công ty triển khai) đóng vai trò: (1) PHÁT TRIỂN: cung cấp giải pháp/chuyên môn không có nội bộ; (2) THỰC HIỆN: triển khai, cài đặt, cấu hình; (3) HỖ TRỢ: đào tạo, bảo hành; (4) CHIA SẺ RỦI RO qua hợp đồng; (5) TĂNG TỐC: rút ngắn thời gian vì đã có kinh nghiệm. Cần hợp đồng rõ ràng về trách nhiệm và SLA.'},
+
+{ch:'2',n:20,
+q:'Phân tích sự tham gia của nhân viên quản lý dự án trong các công việc hàng ngày của dự án.',
+opts:['PM chỉ họp một lần mỗi tuần là đủ','PM tham gia hàng ngày: theo dõi tiến độ thực tế vs kế hoạch, giải quyết blockers, cập nhật stakeholders, quản lý thay đổi và điều chỉnh kế hoạch khi cần','PM không cần tham gia công việc kỹ thuật','PM chỉ viết báo cáo'],
+ans:1,
+exp:'PM hàng ngày: (1) THEO DÕI tiến độ thực tế so với kế hoạch (daily standup, dashboard); (2) Giải quyết BLOCKERS cho nhóm; (3) Truyền thông STAKEHOLDERS (update, escalation); (4) Quản lý THAY ĐỔI (yêu cầu mới); (5) Cập nhật TÀI LIỆU; (6) PHỐI HỢP giữa các nhóm/bộ phận; (7) PHÁT HIỆN RỦI RO mới; (8) Điều chỉnh KẾ HOẠCH khi cần thiết.'},
+
+{ch:'2',n:21,
+q:'Làm thế nào để tổ chức có thể cân bằng giữa ba ràng buộc: phạm vi, thời gian và chi phí trong dự án?',
+opts:['Không thể cân bằng, phải chọn một yếu tố','PM cần xác định ưu tiên với nhà tài trợ, giao tiếp rõ ràng về đánh đổi và linh hoạt điều chỉnh khi có thay đổi','Luôn ưu tiên chi phí trước tiên','Cân bằng bằng cách tăng tất cả đồng thời'],
+ans:1,
+exp:'Cân bằng ba ràng buộc: (1) Xác định UU TIÊN với nhà tài trợ (cái nào quan trọng nhất?); (2) Giao tiếp RÕ RÀNG về đánh đổi khi có thay đổi; (3) Change Control Board phê duyệt thay đổi sau khi đánh giá tác động; (4) Earned Value Management để theo dõi ba yếu tố đồng thời; (5) Linh hoạt điều chỉnh nhưng luôn giữ mục tiêu tổng thể. "Fast, good, cheap – pick two."'},
+
+{ch:'2',n:22,
+q:'Giải thích cách quản lý thời gian hiệu quả ảnh hưởng đến thành công của dự án.',
+opts:['Quản lý thời gian chỉ ảnh hưởng đến tiến độ','Quản lý thời gian tốt giúp hoàn thành đúng hạn, tối ưu nguồn lực, kiểm soát chi phí, tăng sự hài lòng của khách hàng và giảm stress cho nhóm','Chỉ ảnh hưởng đến chi phí nhân công','Không quan trọng nếu chất lượng tốt'],
+ans:1,
+exp:'Tác động của quản lý thời gian tốt: (1) Hoàn thành ĐÚNG HẠN (giữ cam kết với khách hàng); (2) TỐI ƯU nguồn lực (tránh lãng phí hoặc tắc nghẽn); (3) Kiểm soát CHI PHÍ (trễ tiến độ = tốn thêm tiền); (4) Tăng SỰ HÀILÒNG của stakeholders; (5) Giảm STRESS cho nhóm (tránh deadline rush); (6) Phát hiện SỚM vấn đề để điều chỉnh; (7) XÂY DỰNG uy tín PM và tổ chức.'},
+
+{ch:'2',n:23,
+q:'Trình bày những thách thức trong việc quản lý rủi ro của dự án và cách giải quyết.',
+opts:['Không có thách thức trong quản lý rủi ro','Thách thức: rủi ro vô hình, tâm lý chủ quan, ưu tiên công việc hiện tại; giải quyết bằng nhận diện sớm, đánh giá định kỳ và cam kết từ lãnh đạo','Chỉ cần mua bảo hiểm là hết thách thức','Rủi ro không thể quản lý được'],
+ans:1,
+exp:'Thách thức: (1) Rủi ro VÔ HÌNH – khó thấy trước; (2) Tâm lý CHỦ QUAN "sẽ không xảy ra với mình"; (3) Áp lực công việc khiến bỏ qua PHÒNG NGỪA; (4) Ước lượng xác suất MANGTÍNH CHỦQUAN. Giải pháp: (a) Nhận diện SỚM với toàn nhóm; (b) Đánh giá ĐỊNHKỲ (không chỉ ở đầu dự án); (c) Văn hóa "không bắn người đưa tin xấu"; (d) Cam kết từ LÃNH ĐẠO về tầm quan trọng quản lý rủi ro.'},
+
+{ch:'2',n:24,
+q:'Thảo luận về việc sử dụng tài nguyên phi con người và ảnh hưởng của nó đến hiệu suất dự án.',
+opts:['Tài nguyên phi con người không ảnh hưởng đến hiệu suất','Thiếu hụt hoặc chất lượng kém của thiết bị, phần mềm, hạ tầng sẽ làm chậm hoặc dừng công việc dù nhóm có kỹ năng tốt','Chỉ con người mới ảnh hưởng đến hiệu suất','Tài nguyên phi con người chỉ quan trọng ở giai đoạn cuối'],
+ans:1,
+exp:'Tài nguyên phi con người ảnh hưởng trực tiếp: Server chậm → developer không test được; License phần mềm hết hạn → công việc dừng; Mạng không ổn định → remote team không làm việc được. Lập kế hoạch tài nguyên phi con người: (1) Xác định SỚM những gì cần; (2) Đảm bảo SẴN CÓ đúng lúc; (3) Có KẾ HOẠCH DỰ PHÒNG; (4) Quản lý VÒNG ĐỜI (license renewal, hardware refresh).'},
+
+{ch:'2',n:25,
+q:'Nêu các bước triển khai một dự án và vai trò của mỗi bước trong việc đạt được mục tiêu.',
+opts:['Chỉ cần thực hiện là đủ','5 bước theo PMBoK: Khởi động (ủy quyền), Lập kế hoạch (baseline), Thực thi (tạo sản phẩm), Giám sát & Kiểm soát (phát hiện lệch lạc), Kết thúc (bàn giao và lessons learned)','Chỉ cần lập kế hoạch và thực hiện','Bắt đầu từ lập trình trước rồi làm ngược lại'],
+ans:1,
+exp:'5 bước (nhóm tiến trình): (1) KHỞI ĐỘNG: phê duyệt chính thức, ủy quyền PM – vai trò: "đèn xanh"; (2) LẬP KẾ HOẠCH: WBS, lịch trình, ngân sách – vai trò: "bản đồ hành trình"; (3) THỰC THI: xây dựng sản phẩm – vai trò: "thi công"; (4) GIÁM SÁT & KIỂM SOÁT: phát hiện và sửa lệch lạc – vai trò: "định vị GPS"; (5) KẾT THÚC: nghiệm thu, bàn giao – vai trò: "hoàn thành và học hỏi".'},
+
+{ch:'2',n:26,
+q:'Giải thích cách tích hợp các yếu tố quản lý chi phí, thời gian và chất lượng trong dự án.',
+opts:['Ba yếu tố không thể tích hợp','Dùng Earned Value Management (EVM) để theo dõi chi phí và tiến độ đồng thời; kết hợp với tiêu chí chất lượng được định nghĩa sẵn để đảm bảo tam giác ràng buộc được cân bằng','Chỉ cần theo dõi chi phí','Ba yếu tố được quản lý riêng biệt bởi ba người'],
+ans:1,
+exp:'Tích hợp ba yếu tố: EVM (Earned Value Management) theo dõi đồng thời: Planned Value (ngân sách kế hoạch) + Earned Value (giá trị thực tế hoàn thành) + Actual Cost (chi phí thực) → SPI (Schedule Performance Index) và CPI (Cost Performance Index). Chất lượng tích hợp qua: định nghĩa tiêu chí chấp nhận rõ ràng từ đầu, QA/QC liên tục, không trade-off chất lượng để đáp ứng tiến độ.'},
+
+{ch:'2',n:27,
+q:'Thảo luận về tầm quan trọng của truyền thông trong quản lý dự án.',
+opts:['Truyền thông chỉ cần khi có vấn đề','PM dành 70-90% thời gian cho truyền thông; giao tiếp kém là nguyên nhân hàng đầu thất bại dự án; cần lập kế hoạch truyền thông rõ ràng cho từng stakeholder','Chỉ cần báo cáo tuần là đủ','Email là công cụ duy nhất cần thiết'],
+ans:1,
+exp:'Truyền thông quan trọng vì: (1) PM dành 70-90% thời gian giao tiếp; (2) Truyền thông KÉM = nguyên nhân hàng đầu thất bại dự án; (3) Stakeholders cần thông tin đúng lúc, đúng định dạng, đúng kênh. Kế hoạch truyền thông (Communication Plan): ai cần thông tin gì, tần suất nào, qua kênh nào. Nguyên tắc: "No surprise" – luôn thông báo sớm khi có vấn đề.'},
+
+{ch:'2',n:28,
+q:'Mô tả các kỹ năng cần thiết cho một nhà quản lý dự án hiệu quả.',
+opts:['Chỉ cần kỹ năng lập trình','Cần: lãnh đạo, truyền thông, ra quyết định, quản lý xung đột, lập kế hoạch, đàm phán, giải quyết vấn đề và hiểu biết kỹ thuật đủ để làm việc với chuyên gia','Chỉ cần bằng PMP','Chỉ cần kinh nghiệm thực tế, không cần kỹ năng mềm'],
+ans:1,
+exp:'Kỹ năng cứng (Hard skills): lập kế hoạch, WBS, lịch trình, ngân sách, EVM, quản lý rủi ro. Kỹ năng mềm (Soft skills): LÃNH ĐẠO (tạo động lực, vision), TRUYỀN THÔNG (rõ ràng, kịp thời), RA QUYẾT ĐỊNH (trong điều kiện không chắc chắn), QUẢN LÝ XUNG ĐỘT (giải quyết mâu thuẫn), ĐÀM PHÁN (nguồn lực, ưu tiên), GIẢI QUYẾT VẤN ĐỀ (sáng tạo, nhanh). PM là nhà lãnh đạo trước, nhà kỹ thuật sau.'},
+
+{ch:'2',n:29,
+q:'Làm thế nào để đảm bảo chất lượng sản phẩm giao nộp trong quá trình thực hiện dự án?',
+opts:['Chỉ kiểm tra lần cuối trước bàn giao là đủ','Xây dựng QA/QC vào từng giai đoạn, review sớm, kiểm thử liên tục, có tiêu chí chấp nhận rõ ràng và không trade-off chất lượng để đáp ứng tiến độ','Giao toàn bộ cho đội QA','Chỉ cần tuân thủ tiêu chuẩn ISO 9001'],
+ans:1,
+exp:'Đảm bảo chất lượng trong thực thi: (1) Chất lượng phải XÂY DỰNG VÀO quy trình từ đầu, không kiểm tra cuối; (2) CODE REVIEW sớm (phát hiện lỗi rẻ hơn); (3) KIỂM THỬ liên tục (unit test → integration test → system test → UAT); (4) Tiêu chí NGHIỆM THU rõ ràng từ đầu; (5) KHÔNG TRADE-OFF chất lượng vì tiến độ (kỹ nợ kỹ thuật); (6) Lessons learned để cải tiến.'},
+
+{ch:'2',n:30,
+q:'Phân tích các rủi ro tiềm ẩn trong việc hợp tác với các nhà cung cấp và đề xuất giải pháp giảm thiểu.',
+opts:['Không có rủi ro khi làm việc với nhà cung cấp lớn','Rủi ro: chậm giao hàng, chất lượng kém, phá vỡ hợp đồng, phụ thuộc; giải pháp: hợp đồng rõ ràng với SLA, đánh giá định kỳ và có nhà cung cấp dự phòng','Chỉ rủi ro về giá cả','Rủi ro chỉ xảy ra với nhà cung cấp nhỏ'],
+ans:1,
+exp:'Rủi ro nhà cung cấp: (1) CHẬM giao hàng/service; (2) CHẤT LƯỢNG không đạt; (3) PHÁ VỠ hợp đồng (phá sản, tranh chấp); (4) PHỤ THUỘC quá mức (vendor lock-in); (5) Thay đổi GIÁ giữa chừng. Giảm thiểu: (a) Hợp đồng rõ ràng với điều khoản PHẠT vi phạm; (b) SLA cụ thể (response time, uptime); (c) Đánh giá ĐỊNH KỲ; (d) Nhà cung cấp DỰ PHÒNG; (e) Tránh PHỤ THUỘC 100% vào một nhà cung cấp.'},
+
+// ── CHƯƠNG 3: LẬP KẾ HOẠCH DỰ ÁN ──
+{ch:'3',n:1,
+q:'Phân tích các giai đoạn chính trong một dự án CNTT và vai trò của từng giai đoạn.',
+opts:['Chỉ có 2 giai đoạn: phân tích và lập trình','5 giai đoạn: Khởi động (ủy quyền), Lập kế hoạch (baseline), Thực thi (xây dựng), Giám sát & Kiểm soát (điều chỉnh liên tục), Kết thúc (bàn giao); mỗi giai đoạn có đầu vào và đầu ra rõ ràng','Thực thi là giai đoạn duy nhất quan trọng','Lập kế hoạch không cần thiết trong dự án Agile'],
+ans:1,
+exp:'5 giai đoạn PMBoK: (1) KHỞI ĐỘNG: phê duyệt, Project Charter, ủy quyền PM – vai trò: "đèn xanh chính thức"; (2) LẬP KẾ HOẠCH: WBS, lịch trình, ngân sách, rủi ro, truyền thông – vai trò: "bản đồ hành trình"; (3) THỰC THI: phát triển, kiểm thử, triển khai – vai trò: "thi công, tiêu nhiều nguồn lực nhất"; (4) GIÁM SÁT & KIỂM SOÁT: theo dõi liên tục, phát hiện lệch lạc; (5) KẾT THÚC: nghiệm thu, lessons learned.'},
+
+{ch:'3',n:2,
+q:'So sánh thời gian và tài nguyên sử dụng trong các quy trình quản lý dự án khác nhau, tập trung vào quy trình "Thực thi dự án".',
+opts:['Tất cả giai đoạn tiêu tốn nguồn lực như nhau','Thực thi tiêu tốn nhiều thời gian và tài nguyên nhất; Lập kế hoạch dùng ít nguồn lực nhưng quyết định chất lượng thực thi; Kết thúc dùng ít nhất','Lập kế hoạch tiêu tốn nhiều nhất','Kết thúc cần nhiều nguồn lực nhất'],
+ans:1,
+exp:'Phân bổ nguồn lực theo giai đoạn (hình chuông): Khởi động: thấp (1-5%). Lập kế hoạch: thấp-vừa (10-15%). Thực thi: CAO NHẤT (60-75% – toàn bộ nhóm làm việc, thiết bị hoạt động). Kiểm soát: song song với thực thi. Kết thúc: thấp (5-10%). Điều này giải thích tại sao lập kế hoạch tốt = tiết kiệm nguồn lực ở thực thi.'},
+
+{ch:'3',n:3,
+q:'Trình bày ý nghĩa và vai trò của điều lệ dự án trong giai đoạn khởi động.',
+opts:['Điều lệ dự án chỉ là thủ tục hành chính','Điều lệ dự án chính thức hóa sự tồn tại của dự án, trao quyền cho PM, xác định mục tiêu và phạm vi sơ bộ, là nền tảng cho mọi hoạt động tiếp theo','Điều lệ dự án thay thế hợp đồng với khách hàng','Chỉ cần điều lệ ở giai đoạn cuối'],
+ans:1,
+exp:'Project Charter = "giấy khai sinh" của dự án. Nội dung: mục tiêu và phạm vi SƠ BỘ, nhà tài trợ, PM được ủy quyền, ngân sách ban đầu, timeline tổng quát, ràng buộc và giả định. Vai trò: (1) CHÍNH THỨC HÓA dự án; (2) TRAO QUYỀN cho PM để huy động nguồn lực; (3) Tạo SỰ NHẤT TRÍ ban đầu; (4) Cơ sở để phát triển kế hoạch chi tiết. Không có Charter = không có "đèn xanh" chính thức.'},
+
+{ch:'3',n:4,
+q:'Giải thích cách xây dựng biểu đồ phân rã công việc (WBS) và vai trò của nó trong lập kế hoạch dự án.',
+opts:['WBS chỉ là danh sách công việc không có cấu trúc','WBS phân rã dự án từ trên xuống thành các deliverables và công việc nhỏ hơn; vai trò: cơ sở ước lượng chi phí, lịch trình, phân công trách nhiệm và kiểm soát tiến độ','WBS không cần thiết khi có lịch trình','WBS chỉ dùng cho dự án phần mềm lớn'],
+ans:1,
+exp:'Xây dựng WBS: (1) Level 0: tên dự án; (2) Level 1: major deliverables; (3) Level 2+: phân rã tiếp cho đến "work package" (công việc đủ nhỏ để ước lượng). Quy tắc: công việc lá thường 8-80 giờ, có một người chịu trách nhiệm, có thể đo lường được. Vai trò: (a) Đảm bảo TOÀN DIỆN (100% rule); (b) Cơ sở ước lượng CHI PHÍ; (c) Cơ sở xây dựng LỊCH TRÌNH; (d) Phân công TRÁCH NHIỆM rõ ràng.'},
+
+{ch:'3',n:5,
+q:'Phân tích quy trình "Kiểm soát và điều khiển" trong quản lý dự án và đưa ra các ví dụ cụ thể.',
+opts:['Kiểm soát và điều khiển chỉ xảy ra ở cuối dự án','Quy trình M&C diễn ra xuyên suốt, so sánh thực tế với kế hoạch, phát hiện lệch lạc và thực hiện điều chỉnh; ví dụ: tiến độ chậm → thêm nguồn lực, phạm vi tăng → qua Change Control','M&C chỉ là viết báo cáo','M&C do khách hàng thực hiện'],
+ans:1,
+exp:'M&C diễn ra XUYÊN SUỐT: theo dõi tiến độ (thực tế vs kế hoạch), chi phí (EVM), chất lượng, rủi ro. Ví dụ cụ thể: (1) Tiến độ chậm 2 tuần → THÊM nhân lực hoặc cắt phạm vi; (2) Chi phí vượt 10% → xem xét tối ưu nguồn lực; (3) Rủi ro mới phát sinh → cập nhật risk register; (4) Yêu cầu mới → Change Control Board phê duyệt; (5) Chất lượng không đạt → bổ sung kiểm thử.'},
+
+{ch:'3',n:6,
+q:'Làm thế nào để tài liệu lập kế hoạch dự án hỗ trợ giám đốc dự án trong việc đánh giá hiệu suất?',
+opts:['Tài liệu lập kế hoạch không hỗ trợ đánh giá hiệu suất','Tài liệu kế hoạch tạo baseline (phạm vi, lịch trình, ngân sách ban đầu); PM so sánh thực tế với baseline để đo lường hiệu suất và quyết định hành động khắc phục','Chỉ cần báo cáo hàng tuần là đủ','PM đánh giá hiệu suất dựa vào cảm tính'],
+ans:1,
+exp:'Kế hoạch dự án = BASELINE để đo lường. PM dùng để: (1) So sánh THỰC TẾ vs KẾ HOẠCH: trễ mấy ngày? vượt ngân sách bao nhiêu %?; (2) Tính SPI (Schedule Performance Index) và CPI (Cost Performance Index); (3) Dự báo EAC (Estimate At Completion); (4) Xác định xu hướng: đang cải thiện hay xấu đi?; (5) Ra QUYẾT ĐỊNH khắc phục dựa trên số liệu, không dựa cảm tính. Không có baseline = không đo được gì.'},
+
+{ch:'3',n:7,
+q:'Thảo luận nguyên nhân và giải pháp để tránh các vấn đề liên quan đến tiêu chuẩn kỹ thuật trong dự án quốc tế.',
+opts:['Dự án quốc tế không có vấn đề kỹ thuật','Nguyên nhân: khác biệt đơn vị đo, chuẩn mã hóa, giao thức, quy định pháp lý; giải pháp: thống nhất tiêu chuẩn từ đầu, dùng chuẩn quốc tế và kiểm thử cross-platform','Chỉ cần dùng tiếng Anh là đủ','Vấn đề kỹ thuật không liên quan đến quốc tế'],
+ans:1,
+exp:'Nguyên nhân: (1) Đơn vị đo khác nhau (metric vs imperial – nhớ thảm họa Mars Climate Orbiter); (2) Encoding ký tự (UTF-8 vs các chuẩn cũ); (3) Định dạng ngày tháng (DD/MM/YYYY vs MM/DD/YYYY); (4) Quy định pháp lý (GDPR ở EU, CCPA ở US); (5) Múi giờ. Giải pháp: (a) Thống nhất TIÊU CHUẨN từ kickoff meeting; (b) Dùng chuẩn QUỐC TẾ (ISO, UTC); (c) KIỂM THỬ đặc biệt cho cross-region scenarios.'},
+
+{ch:'3',n:8,
+q:'Trình bày quan điểm của bạn về vai trò của quy trình kiểm soát và điều khiển trong tất cả các giai đoạn của dự án.',
+opts:['Kiểm soát và điều khiển chỉ cần ở giai đoạn thực thi','M&C là "hệ thống cảnh báo sớm" liên tục giúp PM phát hiện lệch lạc nhỏ trước khi thành vấn đề lớn, đảm bảo dự án luôn đi đúng hướng trong mọi giai đoạn','M&C làm chậm tiến độ dự án','M&C chỉ cần khi có vấn đề phát sinh'],
+ans:1,
+exp:'M&C = "GPS định vị" cho dự án. Tại sao cần xuyên suốt: (1) KHỞI ĐỘNG: kiểm tra Charter đã phê duyệt đúng chưa; (2) LẬP KẾ HOẠCH: review kế hoạch có thực tế không; (3) THỰC THI: theo dõi tiến độ hàng ngày; (4) Phát hiện lệch 5% dễ sửa; để đến 50% = phải làm lại. Không có M&C = lái xe nhắm mắt. Triết lý: "Kiểm tra sớm, sửa rẻ."'},
+
+{ch:'3',n:9,
+q:'Tiến trình quản lý dự án được nhóm thành mấy loại? Nêu đặc điểm chính của từng loại.',
+opts:['3 loại: lập kế hoạch, thực thi, kết thúc','5 nhóm tiến trình: Khởi động, Lập kế hoạch, Thực thi, Giám sát & Kiểm soát, Kết thúc; M&C chạy song song với tất cả; mỗi nhóm có mục đích và deliverables riêng','4 loại theo SDLC','Chỉ có 2 loại: kế hoạch và thực hiện'],
+ans:1,
+exp:'5 nhóm tiến trình PMBoK: (1) KHỞI ĐỘNG (Initiating): phê duyệt, Charter, ủy quyền; (2) LẬP KẾ HOẠCH (Planning): WBS, lịch trình, ngân sách, rủi ro, communication plan; (3) THỰC THI (Executing): xây dựng deliverables, quản lý nhóm, QA; (4) GIÁM SÁT & KIỂM SOÁT (M&C): theo dõi, báo cáo, Change Control (SONG SONG với tất cả); (5) KẾT THÚC (Closing): nghiệm thu, lưu trữ, lessons learned.'},
+
+{ch:'3',n:10,
+q:'Phân tích vai trò của quy trình "Khởi động" trong việc xác định và bắt đầu một dự án mới.',
+opts:['Khởi động chỉ là buổi lễ khai mạc','Khởi động chính thức hóa dự án, xác định mục tiêu và phạm vi sơ bộ, ủy quyền PM, xác định các bên liên quan chính và tạo nền tảng cho lập kế hoạch chi tiết','Khởi động không cần văn bản','PM tự quyết định bắt đầu không cần phê duyệt'],
+ans:1,
+exp:'Khởi động (Initiating) làm 4 điều quan trọng: (1) CHÍNH THỨC HÓA dự án – nhà tài trợ phê duyệt Project Charter; (2) XÁC ĐỊNH mục tiêu và phạm vi sơ bộ; (3) ỦY QUYỀN PM để huy động nguồn lực; (4) Xác định STAKEHOLDERS chính. Nếu bỏ qua: PM không có thẩm quyền, thiếu sự ủng hộ từ tổ chức, mục tiêu không rõ → dự án thất bại ngay từ đầu.'},
+
+{ch:'3',n:11,
+q:'Trong giai đoạn khởi động, làm thế nào để giám đốc dự án đảm bảo sự đồng thuận của các thành viên đội ngũ?',
+opts:['Chỉ cần gửi email thông báo là đủ','Tổ chức kickoff meeting chia sẻ mục tiêu, phân công vai trò rõ ràng, lắng nghe kỳ vọng và lo ngại, tạo cam kết chung và xây dựng tinh thần nhóm','Ra lệnh mọi người phải đồng ý','Đồng thuận không quan trọng, chỉ cần kỹ năng kỹ thuật'],
+ans:1,
+exp:'Đảm bảo đồng thuận trong khởi động: (1) KICKOFF MEETING hiệu quả: chia sẻ mục tiêu rõ ràng (tại SAO dự án này quan trọng?); (2) Phân công VAI TRÒ cụ thể (ai làm gì, RACI matrix); (3) LẮNG NGHE lo ngại và kỳ vọng (tạo tâm lý an toàn); (4) Xác định QUY TRÌNH làm việc (họp bao giờ, báo cáo ai, tools nào); (5) Tạo CAM KẾT chung – mọi người hiểu "TẠI SAO" và "LÀM GÌ". Cam kết = hiểu biết + đồng ý + hành động.'},
+
+{ch:'3',n:12,
+q:'Thảo luận cách kiểm soát bùng phát phạm vi dự án và vai trò của tài liệu lập kế hoạch trong việc này.',
+opts:['Chấp nhận tất cả yêu cầu mới từ khách hàng','Kiểm soát scope creep bằng SOW/WBS rõ ràng làm baseline; mọi yêu cầu thay đổi phải qua quy trình Change Control chính thức để đánh giá tác động trước khi phê duyệt','Từ chối mọi thay đổi sau khi lập kế hoạch','Tài liệu lập kế hoạch không giúp kiểm soát scope creep'],
+ans:1,
+exp:'Scope creep = thêm công việc mà không điều chỉnh thời gian/ngân sách. Kiểm soát: (1) SOW rõ ràng = RANH GIỚI đã cam kết; (2) WBS chi tiết = biết ngay yêu cầu mới có trong phạm vi không; (3) Change Control Process: mọi yêu cầu mới → đánh giá tác động (thêm bao nhiêu ngày? bao nhiêu tiền?) → phê duyệt có thẩm quyền → cập nhật kế hoạch; (4) PM phải biết nói "KHÔNG" đúng cách (giải thích hậu quả, không từ chối cứng nhắc).'},
+
+{ch:'3',n:13,
+q:'Trình bày quy trình và các hoạt động cần thực hiện để kết thúc một dự án hoặc giai đoạn.',
+opts:['Chỉ cần giao sản phẩm là xong','Kết thúc gồm: nghiệm thu chính thức, bàn giao đầy đủ tài liệu, lưu trữ hồ sơ, họp đánh giá bài học kinh nghiệm và giải phóng nguồn lực','Kết thúc không cần tài liệu','Giải tán nhóm ngay khi sản phẩm xong'],
+ans:1,
+exp:'Quy trình kết thúc (Closing): (1) NGHIỆM THU chính thức với khách hàng (đối chiếu với tiêu chí chấp nhận đã định); (2) BÀN GIAO đầy đủ: sản phẩm, tài liệu kỹ thuật, tài liệu người dùng, mã nguồn; (3) LƯU TRỮ hồ sơ dự án; (4) Họp LESSONS LEARNED: cái gì làm tốt? cái gì cần cải thiện?; (5) Giải phóng NGUỒN LỰC (nhân sự trở về vị trí khác); (6) Đóng HỢP ĐỒNG với nhà cung cấp.'},
+
+{ch:'3',n:14,
+q:'Giải thích tầm quan trọng của nhóm tiến trình "Thực thi" trong việc hoàn thành công việc được xác định trong kế hoạch.',
+opts:['Thực thi ít quan trọng nhất vì chỉ làm theo kế hoạch','Thực thi là lúc kế hoạch trở thành hiện thực, tiêu tốn nhiều nguồn lực nhất; kế hoạch tốt đẹp thành vô nghĩa nếu thực thi kém; PM phải hỗ trợ nhóm liên tục','Thực thi chỉ quan trọng ở giai đoạn cuối','Nhóm kỹ thuật tự xử lý được mà không cần PM'],
+ans:1,
+exp:'Thực thi quan trọng vì: (1) Đây là lúc THỰC SỰ TẠO RA sản phẩm – "rubber meets the road"; (2) Tiêu tốn 60-75% tổng NGUỒN LỰC; (3) Gặp KHÓKHĂN thực tế không lường trước trong kế hoạch; (4) PM cần hỗ trợ nhóm LIÊN TỤC: giải quyết blockers, đưa ra quyết định nhanh, quản lý xung đột; (5) Chất lượng được xây dựng (hoặc phá hoại) trong giai đoạn này. Kế hoạch hoàn hảo + thực thi kém = thất bại.'},
+
+{ch:'3',n:15,
+q:'Vai trò của trưởng ban quản lý dự án trong lập kế hoạch và điều hành dự án.',
+opts:['Trưởng ban chỉ ký duyệt tài liệu','PMO thiết lập chuẩn mực, quy trình và công cụ QLDA; hỗ trợ các PM trong tổ chức; giám sát danh mục dự án và đảm bảo nhất quán trong thực hành QLDA','Trưởng ban thay thế PM trong mọi dự án','PMO chỉ quản lý ngân sách tổng'],
+ans:1,
+exp:'PMO (Project Management Office) / Trưởng ban QLDA: (1) Thiết lập PHƯƠNG PHÁP LUẬN: chuẩn mực, quy trình, template; (2) Cung cấp CÔNG CỤ: phần mềm QLDA, dashboard; (3) ĐÀO TẠO: PM trong tổ chức; (4) COACHING: hỗ trợ PM khi gặp khó khăn; (5) Giám sát DANH MỤC: tất cả dự án đang chạy; (6) Báo cáo lên BAN LÃNH ĐẠO; (7) Đảm bảo dự án phù hợp CHIẾN LƯỢC tổ chức.'},
+
+{ch:'3',n:16,
+q:'So sánh ưu, nhược điểm của các nhóm tiến trình: khởi động, hoạch định, thực thi, giám sát và kết thúc.',
+opts:['Tất cả nhóm tiến trình đều quan trọng như nhau và không có nhược điểm','Khởi động: nền tảng nhưng đôi khi bị cắt bớt; Lập kế hoạch: giảm rủi ro nhưng tốn thời gian; Thực thi: tạo sản phẩm nhưng nhiều bất ngờ; M&C: phát hiện vấn đề nhưng thêm overhead; Kết thúc: học hỏi nhưng thường bị bỏ qua','Chỉ có thực thi là quan trọng','Lập kế hoạch là lãng phí thời gian'],
+ans:1,
+exp:'So sánh: Khởi động (+) tạo nền tảng (-) dễ bị bỏ qua. Lập kế hoạch (+) giảm rủi ro, baseline rõ ràng (-) tốn thời gian, dễ over-plan. Thực thi (+) tạo giá trị thực sự (-) nhiều bất ngờ, khó kiểm soát. M&C (+) phát hiện vấn đề sớm (-) thêm overhead, báo cáo. Kết thúc (+) cải tiến tổ chức qua lessons learned (-) thường bị cắt bớt khi áp lực deadline.'},
+
+{ch:'3',n:17,
+q:'Thảo luận về các yếu tố cần cân nhắc khi lập kế hoạch quản lý rủi ro trong dự án CNTT.',
+opts:['Chỉ cần liệt kê rủi ro kỹ thuật','Cần cân nhắc: loại rủi ro (kỹ thuật, nhân sự, yêu cầu, bên ngoài), xác suất, tác động, rủi ro còn lại sau ứng phó, ngưỡng chấp nhận rủi ro và nguồn lực dự phòng','Chỉ cần mua bảo hiểm','Rủi ro CNTT chỉ là lỗi kỹ thuật'],
+ans:1,
+exp:'Lập kế hoạch rủi ro CNTT cân nhắc: (1) LOẠI rủi ro: kỹ thuật (công nghệ mới), yêu cầu (thay đổi scope), nhân sự (người nghỉ), bên ngoài (nhà cung cấp chậm), thị trường; (2) XÁC SUẤT và TÁC ĐỘNG (ma trận rủi ro); (3) RỦI RO CÒN LẠI sau khi áp dụng biện pháp ứng phó; (4) Ngưỡng CHẤP NHẬN rủi ro của tổ chức; (5) NGUỒN LỰC DỰ PHÒNG (contingency reserve); (6) RỦI RO thứ cấp (phát sinh từ giải pháp ứng phó).'},
+
+{ch:'3',n:18,
+q:'Trình bày các bước để theo dõi và giám sát tiến độ dự án, và cách xử lý khi có sự lệch lạc.',
+opts:['Chỉ cần hỏi nhóm "có ổn không?"','Theo dõi: so sánh thực tế vs baseline (EVM, Gantt), họp standup, cập nhật dashboard; khi lệch lạc: phân tích nguyên nhân gốc rễ, đánh giá tác động, quyết định hành động và cập nhật kế hoạch','Chỉ cần chờ đến cuối sprint','Xử lý lệch lạc bằng cách đổ lỗi cho nhóm'],
+ans:1,
+exp:'Theo dõi tiến độ: (1) DAILY STANDUP: ai làm gì hôm qua? hôm nay? blockers?; (2) So sánh ACTUALS vs BASELINE qua Gantt chart/EVM; (3) Cập nhật DASHBOARD (burndown, milestone tracker); (4) EARNED VALUE: SPI < 1 → trễ tiến độ, CPI < 1 → vượt ngân sách. Xử lý lệch lạc: (a) Phân tích NGUYÊN NHÂN GỐC RỄ (root cause analysis); (b) Đánh giá TÁC ĐỘNG lên phạm vi/chi phí; (c) Quyết định: thêm nguồn lực? cắt phạm vi? điều chỉnh timeline?; (d) Cập nhật KẾ HOẠCH và thông báo stakeholders.'},
+
+{ch:'3',n:19,
+q:'Giải thích mối quan hệ giữa lập kế hoạch phạm vi tổng thể và cấu trúc chi tiết công việc (WBS).',
+opts:['WBS và phạm vi tổng thể không liên quan','Phạm vi tổng thể định nghĩa "dự án cần đạt gì"; WBS là công cụ phân rã phạm vi đó thành các deliverables và công việc cụ thể có thể ước lượng và giao phó','WBS được lập trước khi xác định phạm vi','Phạm vi tổng thể và WBS là một tài liệu duy nhất'],
+ans:1,
+exp:'Quan hệ trực tiếp: Phạm vi tổng thể (Scope Statement) = "BỨC TRANH TỔNG THỂ" – dự án cần đạt gì, deliverables gì, không bao gồm gì. WBS = CÔNG CỤ PHÂN RÃ phạm vi đó thành cấp độ thực hiện được. Quy tắc 100%: WBS phải bao gồm 100% phạm vi, không hơn không kém. Nếu phạm vi thay đổi → WBS phải cập nhật → lịch trình và ngân sách phải cập nhật theo. Phạm vi mơ hồ → WBS không chính xác → toàn bộ kế hoạch không đáng tin.'},
+
+{ch:'3',n:20,
+q:'Phân tích cách các quy trình quản lý chưa được giải quyết có thể ảnh hưởng đến kết quả của dự án.',
+opts:['Quy trình chưa giải quyết không ảnh hưởng gì','Quy trình bỏ qua tích lũy thành "nợ quản lý" – vấn đề nhỏ bị bỏ qua phát triển thành khủng hoảng, gây trễ tiến độ, vượt ngân sách và sụt giảm chất lượng','Chỉ ảnh hưởng đến chi phí','Chỉ ảnh hưởng đến giai đoạn kết thúc'],
+ans:1,
+exp:'"Nợ quản lý" (Management Debt): ví dụ thực tế: (1) Yêu cầu MƠ HỒ chưa làm rõ → developer làm sai → làm lại → trễ 2 tuần; (2) Rủi ro chưa xử lý → phát sinh thành sự cố → dừng dự án 1 tháng; (3) Thay đổi phạm vi chưa qua Change Control → nhóm làm thêm mà không có thêm thời gian/tiền → kiệt sức và chất lượng giảm. Nguyên tắc: "Trả nợ quản lý sớm – trả ít hơn về sau."'},
+
+// ── CHƯƠNG 4: QUẢN LÝ TÍCH HỢP DỰ ÁN ──
+{ch:'4',n:1,
+q:'Trình bày vai trò của quản lý tích hợp dự án trong việc đảm bảo sự liên kết và nhất quán trong suốt vòng đời dự án.',
+opts:['Tích hợp chỉ là ghép module phần mềm','Quản lý tích hợp là "keo dính" điều phối tất cả lĩnh vực kiến thức, đảm bảo khi một yếu tố thay đổi, tất cả yếu tố liên quan được cập nhật đồng bộ trong suốt vòng đời dự án','Tích hợp chỉ quan trọng ở giai đoạn kết thúc','Tích hợp là trách nhiệm của đội kỹ thuật'],
+ans:1,
+exp:'Quản lý tích hợp = "nhạc trưởng" của dự án. Vai trò: (1) Điều phối TẤT CẢ lĩnh vực kiến thức (phạm vi, thời gian, chi phí, chất lượng, nhân lực, rủi ro, truyền thông, mua sắm, stakeholders); (2) Đảm bảo NHẤT QUÁN: khi phạm vi thay đổi → cập nhật lịch trình, ngân sách, rủi ro đồng bộ; (3) Quản lý XUNG ĐỘT giữa các lĩnh vực; (4) Duy trì TẦMNHÌN TỔNG THỂ khi các PM bị cuốn vào chi tiết; (5) Là điểm TẬP TRUNG thông tin và quyết định.'},
+
+{ch:'4',n:2,
+q:'Phân biệt các bước chính trong quản lý tích hợp dự án và giải thích từng bước.',
+opts:['Chỉ có một bước: thực thi kế hoạch','6 bước: Phát triển Charter, Phát triển kế hoạch QLDA, Thực thi kế hoạch, Giám sát & Kiểm soát công việc, Kiểm soát thay đổi tích hợp, Kết thúc dự án','Chỉ có lập kế hoạch và kết thúc','Các bước tích hợp giống các bước SDLC'],
+ans:1,
+exp:'6 bước quản lý tích hợp: (1) PHÁT TRIỂN CHARTER: chính thức hóa dự án; (2) PHÁT TRIỂN KẾ HOẠCH QLDA: tích hợp tất cả kế hoạch con thành tài liệu "keo dính"; (3) THỰC THI: điều phối thực hiện kế hoạch; (4) GIÁM SÁT & KIỂM SOÁT: theo dõi tổng thể, phát hiện lệch lạc; (5) KIỂM SOÁT THAY ĐỔI TÍCH HỢP: đánh giá và phê duyệt thay đổi ảnh hưởng toàn bộ dự án; (6) KẾT THÚC: đóng dự án/giai đoạn chính thức.'},
+
+{ch:'4',n:3,
+q:'Giải thích tại sao xây dựng điều lệ dự án là một bước quan trọng trong quản lý tích hợp dự án.',
+opts:['Điều lệ chỉ là thủ tục hành chính','Điều lệ dự án chính thức hóa dự án, trao quyền cho PM và cung cấp định hướng thống nhất cho tất cả các lĩnh vực kiến thức; không có điều lệ thì PM thiếu thẩm quyền và dự án thiếu nền tảng','Điều lệ thay thế tất cả tài liệu kế hoạch','Điều lệ chỉ cần ở giai đoạn kết thúc'],
+ans:1,
+exp:'Điều lệ quan trọng trong tích hợp vì: (1) CHÍNH THỨC HÓA: nhà tài trợ ký → dự án có "giấy phép" tồn tại; (2) TRAO QUYỀN cho PM: được phép huy động nguồn lực, đưa ra quyết định; (3) Định hướng NHẤT QUÁN: tất cả lĩnh vực kiến thức đều phải aligned với mục tiêu trong Charter; (4) Cơ sở để phát triển KẾ HOẠCH QLDA chi tiết; (5) Ngăn "dự án zombie" – dự án không ai muốn nhưng vẫn tiếp tục vì không có tài liệu chính thức dừng lại.'},
+
+{ch:'4',n:4,
+q:'Thảo luận về quy trình theo dõi và kiểm soát công việc dự án. Tại sao quy trình này lại cần thiết?',
+opts:['Theo dõi và kiểm soát chỉ tạo thêm công việc hành chính','Theo dõi và kiểm soát phát hiện sớm độ lệch so với kế hoạch để điều chỉnh kịp thời; cần thiết vì sự cố phát hiện muộn thì chi phí sửa chữa tăng lũy thừa','Chỉ cần báo cáo cuối tháng','Nhóm dự án tự kiểm soát mà không cần PM'],
+ans:1,
+exp:'Tại sao cần thiết: (1) Phát hiện SỚM = chi phí sửa thấp; để muộn = tốn gấp 10-100 lần; (2) So sánh THỰC TẾ vs BASELINE: đang sớm/trễ? tiết kiệm/vượt ngân sách?; (3) Cung cấp THÔNG TIN cho stakeholders ra quyết định; (4) Kích hoạt CHANGE CONTROL khi cần; (5) Đảm bảo CHẤT LƯỢNG không bị bỏ qua vì áp lực tiến độ. Công thức: "Theo dõi = phát hiện → Kiểm soát = hành động." Không theo dõi = lái xe nhắm mắt.'},
+
+{ch:'4',n:5,
+q:'Phân tích vai trò của kiểm soát thay đổi tích hợp trong việc điều phối các thay đổi trong dự án.',
+opts:['Mọi thay đổi nên được tự động phê duyệt để không làm chậm tiến độ','Kiểm soát thay đổi tích hợp đảm bảo mọi thay đổi được đánh giá tác động toàn diện lên tất cả lĩnh vực kiến thức trước khi phê duyệt và cập nhật đồng bộ','Chỉ PM có thể quyết định thay đổi','Thay đổi phạm vi không cần phê duyệt chính thức'],
+ans:1,
+exp:'Kiểm soát thay đổi tích hợp (Integrated Change Control): (1) Thu nhận và ghi nhận YÊU CẦU THAY ĐỔI; (2) Đánh giá TÁC ĐỘNG: ảnh hưởng đến phạm vi, lịch trình, chi phí, chất lượng, rủi ro như thế nào?; (3) CHANGE CONTROL BOARD phê duyệt/từ chối; (4) Cập nhật TẤT CẢ tài liệu liên quan đồng bộ (không chỉ một phần); (5) Truyền thông STAKEHOLDERS về thay đổi được phê duyệt. Tại sao tích hợp: một thay đổi phạm vi → phải cập nhật lịch trình + ngân sách + rủi ro + truyền thông.'},
+
+{ch:'4',n:6,
+q:'So sánh quản lý tích hợp dự án với tích hợp phần mềm. Nêu những điểm tương đồng và khác biệt.',
+opts:['Hai khái niệm hoàn toàn giống nhau','Tương đồng: cả hai đảm bảo thành phần riêng lẻ hoạt động nhất quán thành tổng thể; Khác biệt: tích hợp QLDA là quản lý (điều phối quy trình), tích hợp phần mềm là kỹ thuật (ghép module code)','Không có điểm tương đồng','Tích hợp phần mềm bao gồm tích hợp QLDA'],
+ans:1,
+exp:'Tương đồng: cả hai đảm bảo các THÀNH PHẦN RIÊNG LẺ hoạt động nhất quán → tạo TỔNG THỂ hoàn chỉnh. Khác biệt: Tích hợp QLDA (Project Integration Management): quản lý – điều phối các lĩnh vực kiến thức, quy trình, tài liệu → đầu ra: kế hoạch nhất quán, thay đổi được kiểm soát. Tích hợp phần mềm (Software Integration): kỹ thuật – ghép các module code, API, services → đầu ra: hệ thống hoạt động tổng thể. Một DA phần mềm cần CẢ HAI loại tích hợp.'},
+
+{ch:'4',n:7,
+q:'Làm rõ cách các yếu tố môi trường doanh nghiệp ảnh hưởng đến quản lý tích hợp dự án.',
+opts:['Môi trường doanh nghiệp không ảnh hưởng đến QLDA','Văn hóa tổ chức, cơ sở hạ tầng, quy trình phê duyệt và chính sách nhân sự tác động trực tiếp đến cách PM lập kế hoạch, ra quyết định và thực thi dự án','Chỉ ngân sách của doanh nghiệp mới quan trọng','Môi trường chỉ ảnh hưởng đến dự án quốc tế'],
+ans:1,
+exp:'Yếu tố môi trường doanh nghiệp (EEFs) tác động: (1) VĂN HÓA tổ chức: ra quyết định tập trung hay phân quyền? Chấp nhận rủi ro hay né tránh?; (2) CƠ SỞ HẠ TẦNG: công cụ, hệ thống sẵn có ảnh hưởng đến kế hoạch; (3) QUY TRÌNH PHÊ DUYỆT: nhanh/chậm ảnh hưởng đến lịch trình; (4) CHÍNH SÁCH NHÂN SỰ: tuyển dụng, đào tạo; (5) ĐIỀU KIỆN THỊ TRƯỜNG: ảnh hưởng đến chi phí và rủi ro. PM phải hiểu EEFs để lập kế hoạch thực tế.'},
+
+{ch:'4',n:8,
+q:'Trình bày các dữ liệu đầu vào chính của quản lý tích hợp dự án và vai trò của chúng.',
+opts:['Chỉ cần ngân sách được phê duyệt','Đầu vào chính: Project Charter (ủy quyền), kế hoạch QLDA (baseline), báo cáo hiệu suất (trạng thái thực tế), yêu cầu thay đổi và tài sản quy trình tổ chức','Chỉ cần yêu cầu khách hàng','Chỉ cần WBS là đủ'],
+ans:1,
+exp:'Đầu vào quản lý tích hợp: (1) PROJECT CHARTER: ủy quyền chính thức, mục tiêu, phạm vi sơ bộ; (2) KẾ HOẠCH QLDA: baseline tích hợp tất cả lĩnh vực kiến thức; (3) BÁO CÁO HIỆU SUẤT: trạng thái thực tế, EVM data; (4) YÊU CẦU THAY ĐỔI: input cho Change Control; (5) TÀI SẢN QUY TRÌNH (OPA): template, lessons learned từ dự án cũ, phương pháp luận tổ chức; (6) YẾU TỐ MÔI TRƯỜNG (EEF): văn hóa, hạ tầng, quy định. Mỗi đầu vào cung cấp thông tin khác nhau cho PM ra quyết định.'},
+
+{ch:'4',n:9,
+q:'Phân tích tầm quan trọng của việc điều phối tất cả các lĩnh vực kiến thức trong quản lý tích hợp dự án.',
+opts:['Các lĩnh vực kiến thức hoàn toàn độc lập','Điều phối là cần thiết vì các lĩnh vực phụ thuộc lẫn nhau; thay đổi một lĩnh vực gây tác động domino, thiếu điều phối dẫn đến thông tin mâu thuẫn và quyết định sai','Chỉ cần điều phối phạm vi và chi phí','Điều phối chỉ cần ở giai đoạn lập kế hoạch'],
+ans:1,
+exp:'Tầm quan trọng của điều phối: CÁC LĨNH VỰC KIẾN THỨC PHỤTHUỘC LẪN NHAU. Ví dụ tác động domino: Thay đổi phạm vi → cập nhật WBS → điều chỉnh lịch trình → cập nhật ngân sách → xem xét rủi ro mới → cập nhật kế hoạch nhân lực → truyền thông stakeholders. Nếu chỉ cập nhật phạm vi mà không cập nhật các lĩnh vực khác: lịch trình không khả thi, ngân sách không đủ, nhóm nhầm lẫn → dự án hỗn loạn.'},
+
+{ch:'4',n:10,
+q:'Trình bày các kỹ năng quan trọng để thực thi kế hoạch quản lý dự án và cách áp dụng chúng vào thực tế.',
+opts:['Chỉ cần kỹ năng lập trình','Lãnh đạo (tạo động lực nhóm), giải quyết vấn đề nhanh (blockers hàng ngày), truyền thông hiệu quả (cập nhật stakeholders) và quản lý kỳ vọng (báo cáo thực tế)','Chỉ cần kỹ năng theo dõi Excel','Chỉ cần kỹ năng kỹ thuật chuyên sâu'],
+ans:1,
+exp:'Kỹ năng thực thi kế hoạch và ứng dụng thực tế: (1) LÃNH ĐẠO: daily standup hiệu quả, tạo động lực khi nhóm mệt mỏi; (2) GIẢI QUYẾT VẤN ĐỀ: xử lý blockers trong ngày, không để tích lũy; (3) TRUYỀN THÔNG: update stakeholders proactively, "no surprise" policy; (4) QUẢN LÝ KỲ VỌNG: không hứa quá mức, báo cáo thực tế kể cả tin xấu; (5) RA QUYẾT ĐỊNH: dựa trên dữ liệu, không cảm tính; (6) ĐÀM PHÁN: nguồn lực, ưu tiên khi có xung đột; (7) TÁC ĐỘNG MÀ KHÔNG CÓ QUYỀN LỰC: thuyết phục, không ra lệnh.'},
+
+{ch:'4',n:11,
+q:'Thảo luận cách phát triển kế hoạch quản lý dự án và các yếu tố cần thiết để kế hoạch này trở thành tài liệu kết dính.',
+opts:['Kế hoạch QLDA chỉ cần PM tự viết','Phát triển kế hoạch QLDA cần: sự tham gia của các bên, tích hợp tất cả kế hoạch con nhất quán, được phê duyệt và là tài liệu sống cập nhật liên tục','Chỉ cần kế hoạch lịch trình','Kế hoạch QLDA không cần cập nhật sau khi phê duyệt'],
+ans:1,
+exp:'Phát triển kế hoạch QLDA: (1) SỰ THAM GIA: PM + nhóm + stakeholders + chuyên gia → tránh kế hoạch "ivory tower" không thực tế; (2) TÍCH HỢP tất cả kế hoạch con: phạm vi + lịch trình + ngân sách + chất lượng + nhân lực + rủi ro + truyền thông + mua sắm = nhất quán; (3) PHÊDUYỆT chính thức của nhà tài trợ; (4) TÀI LIỆU SỐNG: cập nhật khi có thay đổi được phê duyệt. "Keo dính" = tất cả bên đều tham chiếu cùng một nguồn sự thật duy nhất.'},
+
+{ch:'4',n:12,
+q:'Nêu các kết quả đầu ra chính của quy trình quản lý tích hợp dự án và ý nghĩa của từng loại kết quả.',
+opts:['Chỉ có sản phẩm phần mềm','Đầu ra gồm: Project Charter (ủy quyền), kế hoạch QLDA tích hợp (baseline), cập nhật tài liệu (nhất quán), yêu cầu thay đổi được xử lý (kiểm soát) và bài học kinh nghiệm (cải tiến)','Chỉ có báo cáo tài chính','Chỉ có biên bản nghiệm thu'],
+ans:1,
+exp:'Đầu ra quản lý tích hợp: (1) PROJECT CHARTER: ý nghĩa – dự án được chính thức hóa; (2) KẾ HOẠCH QLDA TÍCH HỢP: baseline tất cả lĩnh vực kiến thức nhất quán; (3) CẬP NHẬT TÀI LIỆU: đảm bảo thông tin luôn mới nhất; (4) YÊU CẦU THAY ĐỔI ĐÃ XỬ LÝ: Change Log rõ ràng; (5) BÁO CÁO HIỆU SUẤT: stakeholders được thông báo; (6) BÀI HỌC KINH NGHIỆM: tổ chức học và cải tiến; (7) BÀN GIAO SẢN PHẨM đã nghiệm thu.'},
+
+{ch:'4',n:13,
+q:'Phân tích cách quản lý tích hợp dự án hỗ trợ việc rà soát, phê duyệt và quản lý các thay đổi trong dự án.',
+opts:['Tất cả thay đổi nên được phê duyệt tự động','Thông qua Change Control Board (CCB) để đánh giá tác động toàn diện, phê duyệt có thẩm quyền và cập nhật tất cả tài liệu liên quan đồng bộ','PM tự quyết định mọi thay đổi','Thay đổi không cần phê duyệt chính thức trong dự án nhỏ'],
+ans:1,
+exp:'Quy trình Change Control trong tích hợp: (1) Tiếp nhận và ghi nhận YÊU CẦU THAY ĐỔI (Change Request log); (2) PHÂN TÍCH tác động: tác động đến phạm vi, lịch trình, ngân sách, chất lượng, rủi ro là gì?; (3) CCB (Change Control Board) RÀ SOÁT và phê duyệt/từ chối; (4) Nếu phê duyệt: CẬP NHẬT tất cả tài liệu liên quan đồng bộ; (5) TRUYỀN THÔNG stakeholders về thay đổi; (6) Cập nhật RISK REGISTER nếu thay đổi tạo ra rủi ro mới. Không có quy trình này = thay đổi hỗn loạn.'},
+
+{ch:'4',n:14,
+q:'Trình bày vai trò của báo cáo hiệu suất công việc trong quản lý tích hợp dự án.',
+opts:['Báo cáo hiệu suất chỉ để đánh giá lương nhân viên','Báo cáo hiệu suất cung cấp thông tin về trạng thái tổng thể dự án cho các bên liên quan để hỗ trợ ra quyết định kịp thời và cập nhật kế hoạch','Chỉ cần báo cáo khi có vấn đề','Báo cáo chỉ cần cuối dự án'],
+ans:1,
+exp:'Báo cáo hiệu suất (Work Performance Reports) trong tích hợp: (1) Tổng hợp TRẠNG THÁI: tiến độ (SPI), chi phí (CPI), chất lượng, rủi ro hiện tại; (2) DỰ BÁO: EAC (chi phí dự kiến hoàn thành), ETC (chi phí còn lại); (3) Hỗ trợ RA QUYẾT ĐỊNH: nhà tài trợ có nên cấp thêm ngân sách? có cần thay đổi phạm vi?; (4) INPUT cho CHANGE CONTROL: nếu hiệu suất kém → đề xuất thay đổi; (5) Tạo TRÁCH NHIỆM GIẢI TRÌNH: nhóm và PM đều thấy con số thực tế.'},
+
+{ch:'4',n:15,
+q:'Thảo luận quy trình lập kế hoạch quản lý dự án và các yếu tố có thể ảnh hưởng đến tiến trình này.',
+opts:['Lập kế hoạch là công việc đơn giản và nhanh','Lập kế hoạch là quy trình lặp lại phức tạp chịu ảnh hưởng của độ phức tạp dự án, kinh nghiệm nhóm, văn hóa tổ chức, tài nguyên sẵn có và áp lực thời gian','Chỉ PM lập kế hoạch, không cần nhóm tham gia','Kế hoạch hoàn hảo ngay lần đầu'],
+ans:1,
+exp:'Quy trình lập kế hoạch: LẶP LẠI nhiều lần (rolling wave planning) vì thông tin cụ thể dần theo tiến độ. Yếu tố ảnh hưởng: (1) ĐỘ PHỨC TẠP: nhiều bên liên quan, phụ thuộc kỹ thuật cao → cần thêm thời gian; (2) KINHNGHIỆM nhóm: ước lượng chính xác hơn khi đã làm tương tự; (3) VĂN HÓA: tổ chức phê duyệt nhanh/chậm; (4) TÀI NGUYÊN SẴN CÓ: thiếu nhân lực → kéo dài; (5) ÁP LỰC THỜI GIAN: deadline cứng → lập kế hoạch dưới áp lực; (6) THAY ĐỔI LIÊN TỤC từ stakeholders.'},
+
+{ch:'4',n:16,
+q:'Giải thích mối quan hệ giữa bảng mô tả công việc dự án và quy trình quản lý tích hợp dự án.',
+opts:['Bảng mô tả công việc không liên quan đến tích hợp','Bảng mô tả công việc (SOW/WBS) cung cấp nền tảng chi tiết để xây dựng kế hoạch QLDA tích hợp; khi SOW/WBS thay đổi thì tất cả lĩnh vực kiến thức phải cập nhật đồng bộ','SOW thay thế kế hoạch QLDA','Chỉ đội kỹ thuật mới cần SOW'],
+ans:1,
+exp:'Mối quan hệ: SOW/WBS → đầu vào → Kế hoạch QLDA tích hợp. SOW mô tả CỤ THỂ: công việc phải làm, deliverables, tiêu chí chấp nhận → Tích hợp dùng để: (1) Xây dựng WBS chi tiết; (2) Ước lượng chi phí và thời gian; (3) Xác định rủi ro; (4) Lập kế hoạch nguồn lực. Khi SOW thay đổi (scope change) → Change Control → cập nhật TẤT CẢ: kế hoạch tích hợp + lịch trình + ngân sách + rủi ro + truyền thông.'},
+
+{ch:'4',n:17,
+q:'So sánh các quy trình chính của quản lý tích hợp dự án: phát triển kế hoạch, thực thi kế hoạch, và điều khiển thay đổi.',
+opts:['Ba quy trình này giống nhau','Phát triển kế hoạch: tạo baseline tổng thể; Thực thi kế hoạch: điều phối thực hiện; Điều khiển thay đổi: quản lý thay đổi so với baseline – ba quy trình liên kết tạo vòng phản hồi liên tục','Điều khiển thay đổi xảy ra trước lập kế hoạch','Chỉ cần một trong ba quy trình'],
+ans:1,
+exp:'Ba quy trình tạo VÒNG PHẢN HỒI: (1) PHÁT TRIỂN KẾ HOẠCH: tạo baseline (kế hoạch được phê duyệt) – đầu ra: kế hoạch QLDA tích hợp; (2) THỰC THI: điều phối thực hiện kế hoạch, quản lý nhóm – đầu ra: deliverables, work performance data; (3) ĐIỀU KHIỂN THAY ĐỔI: so sánh thực tế vs baseline, xử lý thay đổi – đầu ra: change log, cập nhật kế hoạch → quay lại bước 1. Vòng lặp này chạy liên tục cho đến khi dự án kết thúc.'},
+
+{ch:'4',n:18,
+q:'Trình bày ý nghĩa của việc cập nhật tài liệu dự án trong quản lý tích hợp dự án.',
+opts:['Cập nhật tài liệu chỉ là thủ tục hành chính không cần thiết','Cập nhật tài liệu đảm bảo tất cả thành viên làm việc với thông tin nhất quán và mới nhất; tài liệu lỗi thời dẫn đến quyết định sai và thực hiện không đồng bộ','Chỉ cần cập nhật khi có kiểm toán','Tài liệu không quan trọng, chỉ cần giao tiếp miệng'],
+ans:1,
+exp:'Ý nghĩa cập nhật tài liệu: (1) NHẤT QUÁN: mọi người cùng một phiên bản thông tin (single source of truth); (2) QUYẾT ĐỊNH ĐÚNG: quyết định dựa trên dữ liệu mới nhất, không phải thông tin cũ; (3) TRÁCH NHIỆM GIẢI TRÌNH: lịch sử thay đổi rõ ràng (ai thay đổi gì, khi nào, tại sao); (4) NGHIỆM THU: tài liệu cập nhật = cơ sở nghiệm thu chính xác; (5) LESSONS LEARNED: tài liệu đầy đủ → cải tiến cho dự án sau. Tài liệu lỗi thời = dự án hỗn loạn.'},
+
+{ch:'4',n:19,
+q:'Giải thích cách điều lệ dự án được xây dựng và tác động của nó đến các bước tiếp theo trong quản lý dự án.',
+opts:['PM tự viết điều lệ mà không cần ai phê duyệt','Điều lệ được xây dựng dựa trên business case và input của nhà tài trợ; sau khi phê duyệt, nó là cơ sở để lập kế hoạch chi tiết và tạo định hướng cho mọi quyết định tiếp theo','Điều lệ được viết sau khi dự án kết thúc','Điều lệ không ảnh hưởng đến các bước tiếp theo'],
+ans:1,
+exp:'Xây dựng Charter: (1) INPUT: Business case (tại sao cần dự án?), feasibility study, chiến lược tổ chức, input nhà tài trợ, ràng buộc và giả định; (2) NỘI DUNG: mục tiêu, phạm vi sơ bộ, PM được ủy quyền, ngân sách ban đầu, milestones chính; (3) PHÊDUYỆT của nhà tài trợ. Tác động đến các bước sau: cơ sở xây dựng KẾ HOẠCH QLDA chi tiết, định hướng cho TẤT CẢ lĩnh vực kiến thức, tiêu chí để đánh giá "dự án có đang đi đúng hướng không?".'},
+
+{ch:'4',n:20,
+q:'Phân tích vai trò của các yếu tố môi trường doanh nghiệp trong việc xây dựng và thực thi kế hoạch quản lý dự án.',
+opts:['Môi trường doanh nghiệp không ảnh hưởng đến QLDA','Môi trường doanh nghiệp (văn hóa, hạ tầng, quy trình, chính sách) tạo ra điều kiện và ràng buộc mà PM phải xem xét khi lập kế hoạch và điều chỉnh cách thực thi cho phù hợp','Chỉ ngân sách mới quan trọng','Môi trường chỉ ảnh hưởng đến dự án quốc tế'],
+ans:1,
+exp:'EEFs tác động xây dựng và thực thi kế hoạch: XÂY DỰNG: (1) Văn hóa tổ chức → cách PM ra quyết định và giao tiếp; (2) Cơ sở hạ tầng → lựa chọn công cụ, kế hoạch kỹ thuật; (3) Điều kiện thị trường → ước lượng chi phí nguồn lực. THỰC THI: (4) Quy trình phê duyệt → tốc độ Change Control; (5) Chính sách nhân sự → linh hoạt tuyển dụng/điều phối; (6) Năng lực nhân lực hiện có → có cần đào tạo thêm không? PM phải THÍCH NGHI kế hoạch với môi trường thực tế, không thể áp đặt template cứng nhắc.'},
+];
+
+let pool=[...ALL],cur=0,right=0,wrong=0,ans=false;
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}}
+
+function fc(el,ch){
+  document.querySelectorAll('.ft').forEach(t=>{t.className='ft';});
+  el.className='ft '+(ch==='all'?'a':'c'+ch);
+  pool=ch==='all'?[...ALL]:ALL.filter(q=>q.ch===ch);
+  shuffle(pool);cur=0;right=0;wrong=0;ans=false;
+  updLS();render();
+}
+
+function updLS(){
+  document.getElementById('lr').textContent=right;
+  document.getElementById('ld').textContent=cur;
+}
+
+function render(){
+  const m=document.getElementById('qm');
+  if(!pool.length){m.innerHTML='<div style="padding:3rem;text-align:center;color:var(--mu)">Không có câu hỏi.</div>';return;}
+  if(cur>=pool.length){showScore();return;}
+  const q=pool[cur],t=pool.length,meta=CM[q.ch];
+  const pct=Math.round((cur/t)*100);
+  document.getElementById('ql').textContent=`Câu ${cur+1} / ${t}`;
+  document.getElementById('qp').textContent=pct+'%';
+  document.getElementById('pf').style.width=pct+'%';
+  updLS();ans=false;
+  const L=['A','B','C','D'];
+  const oh=q.opts.map((o,i)=>`<button class="op" onclick="pick(${i})"><span class="ol">${L[i]}</span><span>${o}</span></button>`).join('');
+  m.innerHTML=`
+    <div class="qc" style="--cc:${meta.color};--cbg:${meta.bg}">
+      <div class="qm"><span class="cb">${meta.label}</span><span class="rf">Câu ${q.n}</span></div>
+      <div class="qt">${q.q}</div>
+      <div class="os">${oh}</div>
+      <div class="fb" id="fb"></div>
+    </div>
+    <div class="nav">
+      <button class="btn" onclick="prev()" ${cur===0?'disabled':''}>← Trước</button>
+      <span class="ns"><span style="color:var(--gn)">${right} đúng</span> · <span style="color:var(--rd)">${wrong} sai</span></span>
+      <button class="btn p" id="nb" onclick="next()" disabled>Tiếp theo →</button>
+    </div>`;
+}
+
+function pick(idx){
+  if(ans)return;ans=true;
+  const q=pool[cur];
+  document.querySelectorAll('.op').forEach(o=>o.classList.add('dis'));
+  const fb=document.getElementById('fb');
+  if(idx===q.ans){
+    document.querySelectorAll('.op')[idx].classList.add('ok');
+    right++;fb.className='fb ok show';fb.innerHTML='<strong>Chính xác!</strong> '+q.exp;
+  }else{
+    document.querySelectorAll('.op')[idx].classList.add('wr');
+    document.querySelectorAll('.op')[q.ans].classList.add('sc');
+    wrong++;fb.className='fb wr show';fb.innerHTML='<strong>Sai rồi!</strong> '+q.exp;
+  }
+  document.getElementById('nb').disabled=false;updLS();
+}
+function next(){cur++;if(cur>=pool.length){showScore();return;}render();}
+function prev(){if(cur>0){cur--;ans=false;render();}}
+
+function showScore(){
+  const t=pool.length,pct=Math.round((right/t)*100);
+  const msg=pct>=80?'Nắm chắc rồi bro!':pct>=60?'Khá ổn, ôn thêm chút nữa!':'Cần đọc slide kỹ hơn nhé!';
+  document.getElementById('pf').style.width='100%';
+  document.getElementById('ql').textContent='Hoàn thành!';document.getElementById('qp').textContent='100%';
+  document.getElementById('qm').innerHTML=`
+    <div class="ss">
+      <div class="sr"><div class="sn">${right}/${t}</div><div class="sp">${pct}%</div></div>
+      <div class="st">${msg}</div>
+      <div class="su">Lọc theo chương để ôn tập từng phần.<br>Câu hỏi được xáo trộn ngẫu nhiên mỗi lần làm lại.</div>
+      <div class="sg">
+        <div class="sb"><div class="v av">${t}</div><div class="l">Tổng câu</div></div>
+        <div class="sb"><div class="v gv">${right}</div><div class="l">Đúng</div></div>
+        <div class="sb"><div class="v rv">${wrong}</div><div class="l">Sai</div></div>
+      </div>
+      <div class="ss-btns">
+        <button class="btn p" onclick="restart()">Làm lại</button>
+        <button class="btn" onclick="fc(document.querySelector('.ft[data-ch=\\'all\\']'),'all')">Về trang chủ</button>
+      </div>
+    </div>`;
+}
+function restart(){cur=0;right=0;wrong=0;ans=false;shuffle(pool);render();}
+
+shuffle(pool);render();
+</script>
+</body>
+</html>
